@@ -20,7 +20,7 @@
 
 ## 開發
 
-需要 Node.js 24 以上。
+建議使用 `.nvmrc` 指定的 Node.js 24。
 
 ```sh
 npm ci
