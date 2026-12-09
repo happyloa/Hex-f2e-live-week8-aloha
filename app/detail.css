@@ -169,17 +169,85 @@
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
+  main:has(> .detail-layout) > .search-band {
+    padding-block: 16px;
+  }
+  main:has(> .detail-layout) .search-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 126px;
+  }
+  main:has(> .detail-layout) .search-wrap,
+  main:has(> .detail-layout) ~ .site-footer .footer-row,
+  .detail-layout {
+    width: min(calc(100% - 78px), 870px);
+  }
+  main:has(> .detail-layout) ~ .site-footer .footer-row {
+    min-height: 67px;
+  }
+  .detail-layout {
+    padding-block: 16px 48px;
+  }
   .gallery {
-    height: 270px;
-    grid-template-rows: 1fr 0.75fr 40px;
+    height: 268px;
+    grid-template-columns: minmax(0, 390fr) minmax(0, 132fr) minmax(0, 160fr);
+    grid-template-rows: 132px 93px 35px;
+    gap: 4px;
   }
   .gallery .gallery-all {
     font-size: 12px;
   }
+  .detail-heading h1 {
+    line-height: 36px;
+  }
+  .address {
+    margin-top: 0;
+  }
+  .description {
+    max-width: 510px;
+    margin-top: 22px;
+  }
+  .address,
+  .description {
+    line-height: 1.5;
+  }
   .rooms {
     margin-top: 48px;
   }
+  .rooms h2 {
+    margin-bottom: 17px;
+    line-height: 36px;
+  }
+  .room-summary {
+    margin-bottom: 40px;
+  }
+  .room-summary > span {
+    padding: 7px 16px;
+    line-height: 21px;
+  }
+  .room-row {
+    grid-template-columns:
+      minmax(0, 356fr) minmax(0, 90fr) minmax(0, 154fr)
+      minmax(0, 90fr);
+  }
+  .room-table-heading {
+    padding-bottom: 8px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .room-option {
+    padding-block: 20px 16px;
+  }
+  .room-table-heading + .room-option {
+    padding-top: 24px;
+  }
+  .room-option:last-of-type {
+    padding-bottom: 0;
+  }
+  .room-info {
+    align-items: center;
+    gap: 8px;
+  }
   .room-info img {
+    width: 150px;
     height: 150px;
   }
   .room-counter {
@@ -187,9 +255,6 @@
   }
   .room-counter .icon-button {
     width: 34px;
-  }
-  .room-summary > span {
-    padding-inline: 10px;
   }
   .amenities {
     display: flex;
