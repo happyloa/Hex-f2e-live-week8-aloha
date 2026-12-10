@@ -385,6 +385,10 @@
     gap: 48px;
     padding-block: 24px 48px;
   }
+  .booking-tabs {
+    margin-top: 23px;
+    margin-bottom: 22px;
+  }
   .member-booking {
     overflow: hidden;
     display: block;
@@ -399,7 +403,7 @@
     border: 0;
   }
   .member-booking > img {
-    height: 228px;
+    height: 226px;
     border-radius: 0;
   }
   .member-booking-body {
@@ -410,6 +414,6 @@
   .member-booking-body a {
     grid-area: auto;
     justify-self: start;
-    margin-top: 12px;
+    margin-top: 7px;
   }
 }
