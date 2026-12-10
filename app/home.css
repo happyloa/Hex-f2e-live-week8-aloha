@@ -68,7 +68,7 @@
   }
 
   .home-content {
-    @apply grid gap-18 pt-16 pb-18;
+    @apply grid gap-18 pt-16 pb-[77px];
   }
   .home-section {
     min-width: 0;
@@ -150,7 +150,7 @@
     @apply block font-display text-2xl;
   }
   .section-heading {
-    @apply mb-6 flex items-center justify-between gap-3;
+    @apply mb-2.5 flex items-center justify-between gap-3;
   }
   .section-heading h2 {
     margin: 0;
@@ -187,7 +187,7 @@
     @apply absolute top-full left-0 mt-1 text-xs text-text;
   }
   .subscribe-wide {
-    @apply py-23;
+    @apply py-[90px];
   }
   .subscribe-wide .subscribe-row {
     @apply flex-col gap-6 text-center;
@@ -201,6 +201,9 @@
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
+  .section-heading {
+    margin-bottom: 24px;
+  }
   .hero h1 span {
     display: block;
   }
@@ -340,6 +343,7 @@
     content: "・";
   }
   .mobile-stay-detail {
+    height: 56px;
     justify-content: flex-start;
   }
   .mobile-stay-detail a {
@@ -347,7 +351,7 @@
   }
   .home-content {
     gap: 48px;
-    padding-block: 48px;
+    padding-block: 48px 32px;
   }
   .home-section h2 {
     font-size: 24px;
@@ -375,9 +379,11 @@
   .story-strip article {
     scroll-snap-align: center;
   }
-  .top-card img,
-  .story-strip img {
+  .top-card img {
     height: 165px;
+  }
+  .story-strip img {
+    height: 181px;
   }
   .story-strip h3 {
     font-size: 20px;
@@ -396,7 +402,7 @@
   .subscribe-row,
   .subscribe-wide .subscribe-row {
     flex-direction: column;
-    gap: 16px;
+    gap: 15px;
     text-align: center;
   }
   .subscribe-row h2,

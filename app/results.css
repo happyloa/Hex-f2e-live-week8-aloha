@@ -2,7 +2,7 @@
 
 @layer components {
   .results-layout {
-    @apply grid grid-cols-[350px_minmax(0,1fr)] gap-x-[30px] gap-y-6 pt-6 pb-18;
+    @apply grid grid-cols-[350px_minmax(0,1fr)] gap-x-[30px] gap-y-[21px] pt-6 pb-18;
   }
   .results-layout > h1 {
     @apply text-[32px] leading-tight;
@@ -146,7 +146,7 @@
     @apply text-xl text-ink;
   }
   .pagination {
-    @apply mt-2 flex items-center justify-between gap-2 rounded-lg bg-lavender px-4 py-3;
+    @apply mt-6 flex min-h-[70px] items-center justify-between gap-2 rounded-lg bg-lavender px-4 py-3;
   }
   .pagination > :is(a, button) svg {
     display: none;
@@ -308,14 +308,14 @@
   .mobile-result-controls {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    margin-top: 12px;
+    margin: 10px 15px 8px;
   }
   .mobile-result-controls button {
     display: inline-flex;
     justify-content: center;
     align-items: center;
     gap: 6px;
-    min-height: 48px;
+    min-height: 49px;
     text-transform: uppercase;
     font-size: 14px;
     font-weight: 700;
@@ -324,9 +324,12 @@
     border-left: 1px solid var(--color-line);
   }
   .hotel-card {
-    grid-template-columns: minmax(120px, 42%) minmax(0, 1fr);
+    grid-template-columns: minmax(120px, 41.6667%) minmax(0, 1fr);
     gap: 8px;
     padding: 0;
+  }
+  .hotel-card + .hotel-card {
+    margin-top: 3px;
   }
   .hotel-photo {
     height: 150px;
@@ -372,6 +375,7 @@
   }
   .pagination {
     margin: 16px 15px 0;
+    min-height: 72px;
   }
   .page-numbers > :nth-child(n + 3):nth-child(-n + 6) {
     display: none;

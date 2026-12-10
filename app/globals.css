@@ -256,6 +256,9 @@
     padding-block: 24px;
     text-align: center;
   }
+  .footer-compact .footer-row {
+    padding-bottom: 23px;
+  }
   .legal-links {
     justify-content: center;
     gap: 20px;

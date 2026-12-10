@@ -2,7 +2,7 @@
 
 @layer components {
   .detail-layout {
-    @apply pt-6 pb-18;
+    @apply pt-6 pb-[66px];
   }
   .gallery {
     @apply relative grid h-[435px] grid-cols-[57%_1fr_1fr] grid-rows-[1fr_.75fr_50px] gap-2 overflow-hidden rounded-lg;
@@ -272,11 +272,11 @@
 
 @media (max-width: 767px) {
   .detail-layout {
-    padding: 0 0 48px;
+    padding: 0 0 41px;
   }
   .gallery {
     display: block;
-    height: 248px;
+    height: 247px;
     border-radius: 0;
     margin-inline: -15px;
   }
@@ -321,6 +321,9 @@
   .rooms {
     margin-top: 40px;
   }
+  .rooms h2 {
+    margin-bottom: 10px;
+  }
   .room-summary,
   .room-table-heading {
     display: none;
@@ -329,7 +332,7 @@
   .room-option:last-of-type {
     position: relative;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: minmax(145px, auto) minmax(52px, auto);
+    grid-template-rows: minmax(150px, auto) minmax(55px, auto);
     padding: 0;
     overflow: hidden;
     margin-bottom: 8px;
@@ -343,9 +346,9 @@
     padding-right: 7px;
   }
   .room-info img {
-    width: 46%;
+    width: min(150px, 47%);
     height: 100%;
-    min-height: 145px;
+    min-height: 150px;
     border-radius: 0;
   }
   .room-info > div {
