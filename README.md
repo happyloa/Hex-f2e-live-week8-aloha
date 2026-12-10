@@ -25,9 +25,10 @@
 ```sh
 npm ci
 npm run dev
-npm run check
-npm run build
+npm run verify
 ```
+
+建置完成後可用 `npm run preview` 預覽。
 
 推上 `main` 會由 Cloudflare Workers Builds 自動部署，要手動部署就執行 `npm run deploy`。
 
