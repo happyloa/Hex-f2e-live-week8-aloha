@@ -100,7 +100,7 @@ export function Profile() {
       <div className="profile-heading">
         <h1 id="profile-title">Profile</h1>
         <span>
-          <Icon name="check" size={15} /> Verified
+          <Icon name="check" size={18} /> Verified
         </span>
         <a className="text-link" href="/info/edit-profile">
           Edit
@@ -114,7 +114,7 @@ export function Profile() {
           <p>david0520@mail.com.tw</p>
           <p>+886 9 32 456 789</p>
         </section>
-        <section className="payments">
+        <section>
           <h2>Payment methods</h2>
           <div className="payment-list">
             <p>
@@ -122,11 +122,11 @@ export function Profile() {
               <br />
               DAVID LIN
               <br />
-              08/2029 <Icon name="card" size={20} />
+              08/2029 <Icon name="visa" size={18} />
             </p>
             <a href="/info/add-payment" aria-label="Add payment method">
               <span>
-                <Icon name="plus" size={18} />
+                <Icon name="plus" />
               </span>
             </a>
           </div>

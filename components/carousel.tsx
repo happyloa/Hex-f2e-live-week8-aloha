@@ -5,8 +5,10 @@ import {
   useEffect,
   useRef,
   useState,
+  type DragEvent,
+  type MouseEvent,
+  type PointerEvent,
   type ReactNode,
-  type TouchEvent,
 } from "react";
 import { Icon } from "./icon";
 
@@ -33,38 +35,44 @@ export function useSlides(count: number) {
   return { ...slide, advance, goTo, motionClass };
 }
 
+/** Horizontal swipes by touch, pen or mouse drag. The click that ends a drag is dropped */
 export function useSwipe(advance: (direction: Direction) => void) {
-  const start = useRef<{ x: number; y: number } | null>(null);
+  const press = useRef<AbortController>(null);
   const swiped = useRef(false);
 
   return {
-    swiped,
-    handlers: {
-      onTouchStart(event: TouchEvent) {
-        swiped.current = false;
-        const touch = event.touches[0];
-        start.current =
-          event.touches.length === 1
-            ? { x: touch.clientX, y: touch.clientY }
-            : null;
-      },
-      onTouchEnd(event: TouchEvent) {
-        const first = start.current;
-        start.current = null;
-        const touch = event.changedTouches[0];
-        if (!first || !touch) return;
-        const x = touch.clientX - first.x;
-        if (
-          Math.abs(x) < 48 ||
-          Math.abs(x) <= Math.abs(touch.clientY - first.y)
-        )
-          return;
-        swiped.current = true;
-        advance(x < 0 ? 1 : -1);
-      },
-      onTouchCancel() {
-        start.current = null;
-      },
+    onPointerDown(event: PointerEvent) {
+      swiped.current = false;
+      press.current?.abort();
+      if (!event.isPrimary || event.button !== 0) return;
+      const { clientX, clientY } = event;
+      const ended = new AbortController();
+      const { signal } = ended;
+      press.current = ended;
+      // On the window, because a drag may end outside the slides
+      window.addEventListener(
+        "pointerup",
+        (end) => {
+          ended.abort();
+          const x = end.clientX - clientX;
+          const y = end.clientY - clientY;
+          if (Math.abs(x) < 48 || Math.abs(x) <= Math.abs(y)) return;
+          swiped.current = true;
+          advance(x < 0 ? 1 : -1);
+        },
+        { signal },
+      );
+      window.addEventListener("pointercancel", () => ended.abort(), { signal });
+    },
+    onDragStart(event: DragEvent) {
+      event.preventDefault();
+    },
+    onClickCapture(event: MouseEvent) {
+      // A click by keyboard has no detail and never ends a drag
+      if (!swiped.current || event.detail === 0) return;
+      swiped.current = false;
+      event.preventDefault();
+      event.stopPropagation();
     },
   };
 }
@@ -91,6 +99,9 @@ export function CardCarousel({
   children: ReactNode;
 }) {
   const strip = useRef<HTMLDivElement>(null);
+  // `moved` is kept here too, since a flick can end before the state updates
+  const drag = useRef<{ x: number; left: number; moved: boolean }>(null);
+  const [dragging, setDragging] = useState(false);
   const [edges, setEdges] = useState({ start: true, end: true });
   const reduced = useReducedMotion();
   const checkEdges = useCallback(() => {
@@ -113,15 +124,44 @@ export function CardCarousel({
     return () => observer.disconnect();
   }, [checkEdges]);
 
-  function scroll(direction: Direction) {
-    const track = strip.current;
-    const card = track?.firstElementChild;
-    if (!track || !card) return;
+  /** Scrolls to the card nearest to the current position, or `offset` cards on */
+  function scrollToCard(track: HTMLDivElement, offset: number) {
     const gap = Number.parseFloat(getComputedStyle(track).columnGap);
-    track.scrollBy({
-      left: direction * (card.getBoundingClientRect().width + gap),
+    const step = track.firstElementChild!.getBoundingClientRect().width + gap;
+    track.scrollTo({
+      left: (Math.round(track.scrollLeft / step) + offset) * step,
       behavior: reduced ? "instant" : "smooth",
     });
+  }
+
+  function scroll(direction: Direction) {
+    if (strip.current) scrollToCard(strip.current, direction);
+  }
+
+  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+    const track = event.currentTarget;
+    if (!drag.current) return;
+    if (event.buttons === 0) {
+      // The button was released out of reach
+      endDrag(event);
+      return;
+    }
+    const distance = event.clientX - drag.current.x;
+    if (!drag.current.moved) {
+      if (Math.abs(distance) < 6) return;
+      drag.current.moved = true;
+      track.setPointerCapture(event.pointerId);
+      setDragging(true);
+    }
+    track.scrollLeft = drag.current.left - distance;
+  }
+
+  function endDrag(event: PointerEvent<HTMLDivElement>) {
+    const moved = drag.current?.moved;
+    drag.current = null;
+    if (!moved) return;
+    setDragging(false);
+    scrollToCard(event.currentTarget, 0);
   }
 
   const overflowing = !(edges.start && edges.end);
@@ -129,11 +169,24 @@ export function CardCarousel({
     <div className="card-carousel">
       <div
         ref={strip}
-        className={variant + "-strip strip"}
+        className={variant + "-strip strip" + (dragging ? " is-dragging" : "")}
         tabIndex={overflowing ? 0 : undefined}
         role="region"
         aria-label={label}
         onScroll={checkEdges}
+        onPointerDown={(event) => {
+          if (event.pointerType === "mouse" && event.button === 0)
+            drag.current = {
+              x: event.clientX,
+              left: event.currentTarget.scrollLeft,
+              moved: false,
+            };
+        }}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={endDrag}
+        onDragStart={(event) => event.preventDefault()}
         onKeyDown={(event) => {
           if (event.target !== event.currentTarget || !overflowing) return;
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -153,7 +206,7 @@ export function CardCarousel({
             aria-label={"Previous " + label}
             onClick={() => scroll(-1)}
           >
-            <Icon name="left" size={20} />
+            <Icon name="left" />
           </button>
           <button
             type="button"
@@ -162,7 +215,7 @@ export function CardCarousel({
             aria-label={"Next " + label}
             onClick={() => scroll(1)}
           >
-            <Icon name="right" size={20} />
+            <Icon name="right" />
           </button>
         </>
       )}

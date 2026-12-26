@@ -2,32 +2,32 @@
 
 @layer components {
   .inspiration-hero {
-    @apply bg-lavender py-14;
+    @apply bg-lavender py-8 md:py-14;
   }
   .inspiration-hero h1 {
-    @apply text-5xl leading-tight;
+    @apply text-title leading-tight md:text-[40px] lg:text-5xl lg:leading-tight;
   }
   .inspiration-hero p {
     @apply mt-3 text-text;
   }
   .inspiration-list {
-    @apply pt-12 pb-18;
+    @apply pt-6 pb-12 md:pt-12 md:pb-18;
   }
 
   .article-grid {
-    @apply grid grid-cols-3 gap-[30px];
+    @apply grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-[30px];
   }
   .article-card {
     min-width: 0;
   }
   .article-card img {
-    @apply h-[263px] w-full rounded-lg object-cover;
+    @apply h-50 w-full rounded-lg object-cover md:h-[155px] lg:h-[263px];
   }
   .article-card .article-meta {
     @apply mt-4 text-xs font-bold tracking-wide text-brand uppercase;
   }
   .article-card :is(h2, h3) {
-    @apply mt-1 text-2xl leading-snug;
+    @apply mt-1 text-xl leading-snug lg:text-2xl lg:leading-snug;
   }
   .article-card a:hover :is(h2, h3) {
     @apply text-brand underline;
@@ -37,7 +37,7 @@
   }
 
   .article-hero {
-    @apply relative isolate flex h-[440px] items-end overflow-hidden bg-ink text-white;
+    @apply relative isolate flex h-75 items-end overflow-hidden bg-night text-white md:h-90 lg:h-110;
   }
   .article-hero-image {
     @apply absolute inset-0 -z-20 size-full object-cover;
@@ -47,10 +47,10 @@
     @apply absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/30 to-black/10;
   }
   .article-hero-text {
-    @apply pb-12;
+    @apply pb-6 md:pb-12;
   }
   .article-back {
-    @apply mb-6 inline-flex items-center gap-1 text-sm font-bold text-white/85;
+    @apply mb-3 inline-flex items-center gap-1 text-sm font-bold text-white/85 md:mb-6;
   }
   .article-back:hover {
     @apply text-white underline;
@@ -59,23 +59,23 @@
     @apply text-xs font-bold tracking-wide uppercase;
   }
   .article-hero h1 {
-    @apply mt-2 max-w-[760px] text-5xl leading-[1.16] font-extrabold;
+    @apply mt-2 max-w-[760px] text-3xl leading-[1.16] font-extrabold md:text-[40px] lg:text-5xl lg:leading-[1.16];
   }
   .article-hero :focus-visible {
     outline-color: white;
   }
 
   .article-container {
-    @apply mx-auto w-[min(100%_-_30px,730px)] pt-12 pb-18;
+    @apply mx-auto w-[min(100%_-_30px,730px)] pt-6 pb-12 md:pt-12 md:pb-18;
   }
   .article-intro {
-    @apply text-xl leading-8 text-ink;
+    @apply text-lg leading-[1.6] md:text-xl md:leading-8;
   }
   .article-container section {
-    @apply mt-10;
+    @apply mt-8 md:mt-10;
   }
   .article-container section h2 {
-    @apply mb-3 text-2xl;
+    @apply mb-3 text-xl md:text-2xl;
   }
   .article-container section p {
     @apply leading-7 text-text;
@@ -93,7 +93,7 @@
     @apply mt-2 text-sm text-subtle;
   }
   .article-stay {
-    @apply mt-12 flex items-center justify-between gap-6 rounded-lg bg-lavender p-6;
+    @apply mt-12 flex flex-col items-start justify-between gap-4 rounded-lg bg-lavender p-6 md:flex-row md:items-center md:gap-6;
   }
   .article-stay h2 {
     @apply text-xl;
@@ -103,89 +103,9 @@
   }
 
   .article-more {
-    @apply border-t border-line pt-12 pb-18;
+    @apply border-t border-lavender pt-8 pb-12 md:pt-12 md:pb-18;
   }
   .article-more > h2 {
-    @apply mb-6 text-[32px];
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .article-grid {
-    gap: 24px;
-  }
-  .article-card img {
-    height: 155px;
-  }
-  .article-card :is(h2, h3) {
-    font-size: 20px;
-  }
-  .article-hero {
-    height: 360px;
-  }
-  .article-hero h1,
-  .inspiration-hero h1 {
-    font-size: 40px;
-  }
-}
-
-@media (max-width: 767px) {
-  .inspiration-hero {
-    padding-block: 32px;
-  }
-  .inspiration-hero h1 {
-    font-size: 32px;
-  }
-  .inspiration-list {
-    padding-top: 24px;
-    padding-bottom: 48px;
-  }
-  .article-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .article-card img {
-    height: 200px;
-  }
-  .article-card :is(h2, h3) {
-    font-size: 20px;
-  }
-  .article-hero {
-    height: 300px;
-  }
-  .article-hero-text {
-    padding-bottom: 24px;
-  }
-  .article-back {
-    margin-bottom: 12px;
-  }
-  .article-hero h1 {
-    font-size: 30px;
-  }
-  .article-container {
-    padding-top: 24px;
-    padding-bottom: 48px;
-  }
-  .article-intro {
-    font-size: 18px;
-    line-height: 1.6;
-  }
-  .article-container section {
-    margin-top: 32px;
-  }
-  .article-container section h2 {
-    font-size: 20px;
-  }
-  .article-stay {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-  .article-more {
-    padding-top: 32px;
-    padding-bottom: 48px;
-  }
-  .article-more > h2 {
-    font-size: 24px;
+    @apply mb-6 text-2xl md:text-title;
   }
 }

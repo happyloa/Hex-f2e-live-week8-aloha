@@ -1,13 +1,10 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { choices, destinations, locationLabel } from "@/lib/catalog";
+import { cities, locationLabel } from "@/lib/catalog";
 import { Icon } from "./icon";
 
-const cities = [
-  ...destinations.map(({ city }) => city),
-  ...choices.map(({ city }) => city),
-];
+const names = cities.map(({ city }) => city);
 const normalize = (text: string) =>
   text
     .normalize("NFD")
@@ -23,15 +20,15 @@ export function DestinationOptions({
 }) {
   const listId = useId();
   const [query, setQuery] = useState("");
-  const [index, setIndex] = useState(() => Math.max(0, cities.indexOf(value)));
+  const [index, setIndex] = useState(() => Math.max(0, names.indexOf(value)));
   const list = useRef<HTMLDivElement>(null);
-  const matching = cities.filter((city) =>
+  const matching = names.filter((city) =>
     normalize(locationLabel(city)).includes(normalize(query.trim())),
   );
   const choose = (city: string) => {
     onChange(city);
     setQuery("");
-    setIndex(cities.indexOf(city));
+    setIndex(names.indexOf(city));
   };
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {

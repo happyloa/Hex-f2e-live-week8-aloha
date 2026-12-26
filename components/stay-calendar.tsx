@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { dateLabel, nightLabel } from "@/lib/catalog";
 import { Icon } from "./icon";
 
-export type StayDates = { checkIn: string; checkOut: string };
+type StayDates = { checkIn: string; checkOut: string };
 
 const dayMs = 86400000;
 const monthFormatter = new Intl.DateTimeFormat("en-GB", {

@@ -5,7 +5,6 @@ const pages = new Map([
   ["sign-up", "Sign up"],
   ["language", "Language"],
   ["currency", "Currency"],
-  ["result-page", "More results"],
   ["edit-profile", "Edit profile"],
   ["add-payment", "Add payment method"],
   ["wow-life-booking", "WOW Life Hotel reservation"],
@@ -28,20 +27,14 @@ export default async function PlaceholderPage({ params }: Props) {
     slug,
   )
     ? "/member"
-    : slug === "result-page"
-      ? "/results"
-      : "/";
+    : "/";
   return (
     <SiteShell>
       <section className="site-container placeholder">
         <h1>{title}</h1>
         <p>This page is a placeholder for the booking demo.</p>
         <a className="button" href={back}>
-          {back === "/"
-            ? "Back to homepage"
-            : back === "/member"
-              ? "Back to my bookings"
-              : "Back to results"}
+          {back === "/" ? "Back to homepage" : "Back to my bookings"}
         </a>
       </section>
     </SiteShell>

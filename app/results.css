@@ -2,182 +2,249 @@
 
 @layer components {
   .results-layout {
-    @apply grid grid-cols-[350px_minmax(0,1fr)] gap-x-[30px] gap-y-[21px] pt-6 pb-18;
+    @apply pt-[11px] pb-12 md:grid md:grid-cols-[210px_minmax(0,1fr)] md:gap-x-[30px] md:gap-y-[19px] md:pt-[18px] lg:grid-cols-[minmax(270px,350px)_minmax(640px,1fr)] lg:pb-18;
   }
   .results-layout > h1 {
-    @apply text-[32px] leading-tight;
+    @apply scroll-mt-6 text-center text-title md:text-left;
+  }
+  .results-layout > h1:focus-visible {
+    outline: none;
   }
   .results-layout > h1 sup {
-    @apply align-super font-sans text-base text-brand;
+    @apply text-brand;
   }
+  /* Tablet sort links run on to the right edge of the screen */
   .sort-controls {
-    @apply flex min-w-0 items-end gap-6 overflow-x-auto whitespace-nowrap;
+    @apply mb-1 hidden min-w-0 gap-6 self-end overflow-x-auto whitespace-nowrap md:-mr-[39px] md:flex lg:mr-0;
     scrollbar-width: none;
   }
   .sort-controls button,
-  .booking-tabs button {
-    @apply min-h-8 text-sm font-bold;
+  .mobile-sort-options button {
+    @apply font-bold;
+    transition: color 0.3s ease-out;
   }
+  .sort-controls button:hover,
   .sort-controls button[aria-pressed="true"],
-  .booking-tabs button[aria-pressed="true"],
   .mobile-sort-options button[aria-pressed="true"] {
     @apply text-brand;
   }
+
   .desktop-filters {
-    @apply self-start rounded-lg bg-lavender;
+    @apply hidden self-start rounded-lg bg-lavender px-6 md:block;
   }
-  .filter-panel {
-    @apply p-6;
+  .filter-panel fieldset {
+    @apply pt-[23px] pb-6;
   }
-  .filter-panel > div + div {
-    @apply mt-6 border-t border-white pt-6;
+  .filter-panel fieldset + fieldset {
+    @apply border-t border-white;
   }
   .filter-panel legend {
-    @apply mb-3 font-bold;
+    @apply float-left mb-[15px] w-full font-bold;
   }
-  .filter-group {
-    @apply grid gap-2;
+  .filter-panel legend + * {
+    @apply clear-both;
   }
-  .filter-group label {
-    @apply flex min-h-6 items-center gap-2 text-text;
+  .filter-option {
+    @apply flex cursor-pointer items-center gap-1 text-text md:max-lg:text-sm;
   }
-  .filter-group label .stars {
-    gap: 1px;
+  .filter-option + .filter-option {
+    @apply mt-2;
   }
-  .budget {
-    @apply mb-6 border-b border-white pb-6;
+  .filter-option .stars {
+    @apply mr-1;
   }
   .budget-track {
-    @apply relative my-3 h-1.5 rounded-full bg-brand;
+    @apply relative mb-4 h-4;
+  }
+  .budget-track::before {
+    content: "";
+    @apply absolute inset-x-2 top-[7px] h-0.5;
+    background: linear-gradient(
+      to right,
+      white var(--from),
+      var(--color-brand) var(--from) var(--to),
+      white var(--to)
+    );
   }
   .budget-track input {
-    @apply pointer-events-none absolute -top-2 left-0 h-5 w-full appearance-none bg-transparent;
+    @apply pointer-events-none absolute inset-0 m-0 size-full appearance-none bg-transparent;
   }
   .budget-track input::-webkit-slider-thumb {
-    @apply pointer-events-auto size-3.5 cursor-ew-resize appearance-none rounded-full bg-brand;
+    @apply pointer-events-auto size-4 cursor-ew-resize appearance-none rounded-full bg-brand;
   }
   .budget-track input::-moz-range-thumb {
-    @apply pointer-events-auto size-3.5 cursor-ew-resize rounded-full border-none bg-brand;
+    @apply pointer-events-auto size-4 cursor-ew-resize rounded-full border-none bg-brand;
   }
   .budget-inputs {
-    @apply grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-sm text-text;
+    @apply grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-sm text-text md:max-lg:grid-cols-[78px_minmax(0,1fr)] md:max-lg:gap-0 md:max-lg:rounded-control md:max-lg:bg-white;
   }
-  .budget-inputs > label {
-    @apply min-w-0 rounded-control bg-white px-2 py-1 text-[11px] font-bold uppercase text-ink;
+  .budget-inputs > span {
+    @apply md:max-lg:hidden;
+  }
+  .budget-inputs label {
+    @apply h-13 min-w-0 rounded-control bg-white p-2 text-xs leading-[normal] font-bold whitespace-nowrap text-ink uppercase focus-within:outline-2 focus-within:outline-brand-dark;
+  }
+  .budget-inputs label + label,
+  .budget-inputs span + label {
+    @apply md:max-lg:my-2 md:max-lg:h-9 md:max-lg:rounded-none md:max-lg:border-l md:max-lg:border-lavender md:max-lg:py-0;
   }
   .budget-inputs label > span {
-    @apply flex items-center gap-1 text-sm font-normal text-text;
+    @apply flex gap-1 text-sm font-normal text-text md:max-lg:text-xs md:max-lg:leading-[21px];
   }
   .budget-inputs input {
-    @apply w-full min-w-0 bg-transparent;
-    appearance: textfield;
-  }
-  .budget-inputs input::-webkit-inner-spin-button {
-    appearance: none;
-  }
-  .mobile-result-controls {
-    display: none;
+    @apply w-full min-w-0 bg-transparent outline-none;
   }
 
+  .mobile-result-controls {
+    @apply mt-0.5 mb-2 grid h-[49px] grid-cols-2 md:hidden;
+  }
+  .mobile-result-controls button {
+    @apply inline-flex items-center justify-center gap-2 text-sm font-bold uppercase;
+  }
+  .mobile-result-controls svg {
+    @apply text-black;
+  }
+  .mobile-result-controls button + button {
+    background: linear-gradient(var(--color-lavender), var(--color-lavender))
+      left / 1px 33px no-repeat;
+  }
+
+  .result-list {
+    @apply max-md:-mx-[15px];
+  }
   .hotel-card {
-    @apply relative grid min-w-0 grid-cols-[255px_minmax(0,1fr)] gap-4 py-6;
+    @apply flex border-b-4 border-lavender md:border-b-0 md:py-4 lg:py-6;
   }
   .hotel-card:first-child {
-    padding-top: 0;
+    @apply md:pt-0;
   }
   .hotel-card + .hotel-card {
-    @apply border-t border-line;
+    @apply md:border-t md:border-lavender;
   }
   .hotel-photo {
-    @apply h-[175px] overflow-hidden rounded-l-lg;
+    @apply relative size-[150px] shrink-0 overflow-hidden md:rounded-l-lg lg:h-auto lg:min-h-[175px] lg:w-[255px] lg:shrink;
   }
   .hotel-photo img {
-    @apply size-full object-cover;
+    @apply absolute inset-0 size-full object-cover;
+    transition: scale 0.3s ease-out;
+  }
+  .hotel-photo:hover img {
+    @apply scale-105;
   }
   .hotel-body {
-    @apply relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto] grid-rows-[auto_1fr] gap-x-2 py-2;
+    @apply grid min-w-0 flex-1 grid-rows-[auto_auto_auto_1fr] px-2 py-1 text-xs leading-[17px] text-text md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[auto_auto_1fr] md:gap-x-2 md:py-2 lg:min-w-[427px] lg:p-4;
+  }
+  .hotel-title p {
+    @apply text-brand;
+  }
+  .hotel-title p span {
+    @apply hidden text-text lg:inline;
   }
   .hotel-title h2 {
-    @apply text-2xl leading-tight;
+    @apply font-sans text-base leading-[22px] text-ink lg:font-display lg:text-2xl lg:leading-[29px];
   }
   .hotel-title a:hover {
     @apply text-brand underline;
   }
-  .hotel-location {
-    @apply text-xs font-semibold text-brand;
-  }
-  .hotel-location span {
-    @apply font-normal text-text;
-  }
   .hotel-rating {
-    @apply flex flex-wrap items-start justify-end gap-1 text-sm whitespace-nowrap text-text;
+    @apply mt-1 flex items-center gap-2 whitespace-nowrap md:mt-0 md:flex-col md:items-end md:gap-0 lg:flex-row lg:items-start lg:gap-1 lg:text-sm lg:leading-[19px];
   }
   .hotel-room {
-    @apply self-end text-sm text-text;
+    @apply mt-1 md:mt-2 lg:mt-4;
+  }
+  .hotel-room strong {
+    @apply block text-sm leading-[19px];
   }
   .hotel-room small {
-    @apply text-xs;
+    @apply block text-xs leading-[17px] lg:mt-1;
   }
-  .hotel-room ul {
-    @apply mt-3 flex flex-wrap gap-1;
+  .hotel-tags {
+    @apply hidden flex-col items-start gap-1 md:col-start-1 md:mt-2 md:flex lg:flex-row lg:flex-wrap lg:self-end;
   }
-  .hotel-room li {
-    @apply rounded-full bg-lavender px-2 py-1 text-xs;
+  .hotel-tags li {
+    @apply rounded-full bg-lavender px-2 py-0.5 text-[10px] leading-[14px] lg:py-1 lg:text-xs lg:leading-[17px];
   }
   .hotel-price {
-    @apply grid self-end text-right text-text;
+    @apply self-end text-right md:col-start-2 md:row-span-2 md:row-start-2;
+  }
+  .hotel-price > * {
+    @apply block;
   }
   .hotel-price small {
-    @apply text-xs;
+    @apply hidden text-xs leading-[17px] md:block;
   }
   .hotel-price del {
-    @apply font-display text-sm;
+    @apply font-display text-sm leading-4 lg:my-1 lg:text-base lg:leading-[19px];
   }
   .hotel-price strong {
-    @apply font-display text-2xl text-ink;
+    @apply font-display text-base leading-[19px] text-black lg:text-2xl lg:leading-[29px] lg:text-ink;
   }
   .hotel-price strong span {
     @apply text-brand;
   }
   .empty-result {
-    @apply grid min-h-70 content-center justify-items-start gap-4 text-text;
+    @apply grid min-h-70 content-center justify-items-start gap-4 px-[15px] text-text md:px-0;
   }
   .empty-result h2 {
     @apply text-xl text-ink;
   }
-  .pagination {
-    @apply mt-6 flex min-h-[70px] items-center justify-between gap-2 rounded-lg bg-lavender px-4 py-3;
+  .result-note {
+    @apply mt-4 px-[15px] text-sm text-text md:mt-2 md:px-0;
   }
-  .pagination > :is(a, button) svg {
-    display: none;
+  .pagination {
+    @apply mx-[15px] mt-3 grid grid-cols-[1fr_auto_1fr] items-center rounded-lg bg-lavender p-4 md:mx-0 md:mt-2 lg:mt-6;
+  }
+  .pagination > button {
+    @apply justify-self-start max-lg:size-10 max-lg:p-0 lg:text-base;
+  }
+  .pagination > button:last-child {
+    @apply justify-self-end;
+  }
+  .pagination > button svg {
+    @apply lg:hidden;
+  }
+  .pagination > button span {
+    @apply hidden lg:inline;
   }
   .page-numbers {
-    @apply flex flex-wrap gap-0.5 text-sm font-bold;
+    @apply flex text-[17px] font-bold lg:text-base;
   }
-  .page-numbers > * {
-    @apply inline-flex size-8 items-center justify-center rounded-control;
+  .page-numbers :is(li, button) {
+    @apply flex size-10 items-center justify-center rounded-[3px] lg:size-[38px];
   }
-  .page-numbers a:hover,
-  .page-numbers > [aria-current] {
+  .page-numbers button:hover {
+    @apply text-brand;
+  }
+  .page-numbers button[aria-current] {
     @apply bg-white;
   }
+
+  /* The prototype drops the filters in from the top */
   .mobile-filter-dialog {
-    @apply fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-auto bg-lavender;
+    @apply fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-auto bg-lavender text-ink;
+    --dialog-entry: 0 -100%;
   }
   .mobile-filter-dialog .dialog-heading {
-    @apply sticky top-0 z-10 m-0 min-h-14 bg-white px-[15px] py-2;
+    @apply sticky top-0 z-10 m-0 h-14 bg-white px-[15px];
   }
   .mobile-filter-dialog .dialog-heading h2 {
     @apply flex items-center gap-2 font-sans text-sm uppercase;
   }
-  .mobile-filter-fields .filter-panel {
-    @apply p-4;
+  .mobile-filter-dialog .dialog-heading svg {
+    @apply text-black;
+  }
+  .mobile-filter-dialog .dialog-heading .icon-button {
+    @apply -mr-2;
+  }
+  .mobile-filter-dialog .filter-panel {
+    @apply px-[15px];
   }
   .mobile-filter-actions {
-    @apply sticky bottom-0 grid min-h-[157px] grid-cols-2 content-center gap-2 rounded-t-lg bg-ink px-[15px] py-5 text-white;
+    @apply sticky bottom-0 grid grid-cols-2 gap-x-2 gap-y-5 rounded-t-lg bg-black/87 px-[15px] pt-5 pb-6 text-white;
+    box-shadow: 0 -4px 4px rgb(0 0 0 / 0.16);
   }
   .mobile-filter-actions h3 {
-    @apply col-span-2 mb-2 text-2xl;
+    @apply col-span-2 text-2xl text-white/87;
   }
   .mobile-filter-actions .button-outline {
     @apply border-white text-white;
@@ -185,209 +252,7 @@
   .mobile-filter-actions .button-outline:hover {
     @apply bg-white/15;
   }
-  .mobile-sort-options {
-    @apply grid;
-  }
   .mobile-sort-options button {
-    @apply border-t border-line py-3 text-left font-bold;
-  }
-}
-
-@media (max-width: 1160px) {
-  .results-layout {
-    grid-template-columns: minmax(190px, 31.53%) minmax(0, 1fr);
-  }
-  .hotel-card {
-    grid-template-columns: minmax(140px, 34%) minmax(0, 1fr);
-  }
-  .hotel-title h2 {
-    font-size: 21px;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  main:has(> .results-layout) > .search-band {
-    padding-block: 16px;
-  }
-  main:has(> .results-layout) .search-wrap {
-    width: calc(100% - 78px);
-  }
-  main:has(> .results-layout) .search-controls {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) 126px;
-  }
-  main:has(> .results-layout) ~ .site-footer .footer-row {
-    min-height: 67px;
-  }
-  .results-layout {
-    width: calc(100% - 78px);
-    grid-template-columns: 210px minmax(0, 1fr);
-    row-gap: 16px;
-    padding-top: 29px;
-    padding-bottom: 48px;
-  }
-  .sort-controls {
-    align-items: center;
-  }
-  .filter-panel {
-    padding-inline: 15px;
-  }
-  .hotel-card {
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 8px;
-    padding-block: 16px;
-  }
-  .hotel-card:first-child {
-    padding-top: 0;
-  }
-  .hotel-photo {
-    height: 150px;
-  }
-  .hotel-body {
-    padding-block: 0;
-  }
-  .hotel-title h2 {
-    font-size: 16px;
-  }
-  .hotel-location span {
-    display: none;
-  }
-  .hotel-room {
-    align-self: start;
-    margin-top: 16px;
-    font-size: 12px;
-  }
-  .hotel-room ul {
-    margin-top: 5px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .hotel-room li {
-    font-size: 10px;
-    line-height: 16px;
-    padding-block: 0;
-  }
-  .hotel-rating {
-    flex-direction: column;
-    align-items: end;
-    align-self: start;
-    font-size: 12px;
-  }
-  .hotel-price strong {
-    font-size: 17px;
-    white-space: nowrap;
-  }
-  .pagination {
-    margin-top: 8px;
-    min-height: 72px;
-  }
-  .pagination > :is(a, button) {
-    min-width: 42px;
-    padding-inline: 6px;
-  }
-  .pagination > :is(a, button) svg {
-    display: block;
-  }
-  .pagination > :is(a, button) span {
-    display: none;
-  }
-}
-
-@media (max-width: 767px) {
-  .results-layout {
-    display: block;
-    width: 100%;
-    padding: 12px 0 48px;
-  }
-  .results-layout > h1 {
-    text-align: center;
-  }
-  .desktop-filters,
-  .sort-controls {
-    display: none;
-  }
-  .mobile-result-controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    margin: 10px 15px 8px;
-  }
-  .mobile-result-controls button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    min-height: 49px;
-    text-transform: uppercase;
-    font-size: 14px;
-    font-weight: 700;
-  }
-  .mobile-result-controls button + button {
-    border-left: 1px solid var(--color-line);
-  }
-  .hotel-card {
-    grid-template-columns: minmax(120px, 41.6667%) minmax(0, 1fr);
-    gap: 8px;
-    padding: 0;
-  }
-  .hotel-card + .hotel-card {
-    margin-top: 3px;
-  }
-  .hotel-photo {
-    height: 150px;
-    border-radius: 0;
-  }
-  .hotel-body {
-    grid-template: auto auto 1fr auto / minmax(0, 1fr);
-    padding: 4px 8px 3px 0;
-  }
-  .hotel-title h2 {
-    font-size: 16px;
-  }
-  .hotel-location {
-    font-size: 11px;
-  }
-  .hotel-location span,
-  .hotel-room ul,
-  .hotel-price small {
-    display: none;
-  }
-  .hotel-room {
-    align-self: start;
-    font-size: 13px;
-  }
-  .hotel-room small {
-    font-size: 11px;
-  }
-  .hotel-rating {
-    justify-content: flex-start;
-    font-size: 12px;
-  }
-  .hotel-price {
-    line-height: 1.15;
-  }
-  .hotel-price strong {
-    font-size: 16px;
-  }
-  .hotel-price del {
-    font-size: 12px;
-  }
-  .empty-result {
-    padding: 20px 15px;
-  }
-  .pagination {
-    margin: 16px 15px 0;
-    min-height: 72px;
-  }
-  .page-numbers > :nth-child(n + 3):nth-child(-n + 6) {
-    display: none;
-  }
-  .pagination > :is(a, button) {
-    min-width: 40px;
-    padding-inline: 6px;
-  }
-  .pagination > :is(a, button) svg {
-    display: block;
-  }
-  .pagination > :is(a, button) span {
-    display: none;
+    @apply block w-full border-t border-lavender py-3 text-left;
   }
 }

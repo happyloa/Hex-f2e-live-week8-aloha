@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  choices,
-  defaultStay,
-  money,
-  stayQuery,
-  topHotels,
-} from "@/lib/catalog";
+import { choices, defaultStay, hotelHref, hotels, money } from "@/lib/catalog";
 import {
   CardCarousel,
   useReducedMotion,
@@ -22,7 +16,7 @@ const banners = ["index-banner", "osaka", "bangkok"];
 export function Hero() {
   const hero = useRef<HTMLElement>(null);
   const { index, advance, motionClass } = useSlides(banners.length);
-  const { handlers } = useSwipe(advance);
+  const swipe = useSwipe(advance);
   const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -64,7 +58,7 @@ export function Hero() {
         if (!event.currentTarget.contains(event.relatedTarget))
           setFocused(false);
       }}
-      {...handlers}
+      {...swipe}
     >
       <picture key={asset} className={motionClass.trim() || undefined}>
         {index === 0 ? (
@@ -109,18 +103,16 @@ export function Hero() {
           onClick={() => advance(-1)}
           aria-label="Previous banner"
         >
-          <Icon name="left" size={30} />
+          <Icon name="left" />
         </button>
-        <h1>
-          Discover your <span>ideal hotel</span>
-        </h1>
+        <h1>Discover your ideal hotel</h1>
         <button
           type="button"
           className="icon-button"
           onClick={() => advance(1)}
           aria-label="Next banner"
         >
-          <Icon name="right" size={30} />
+          <Icon name="right" />
         </button>
       </div>
       {!prefersReducedMotion && (
@@ -139,10 +131,9 @@ export function Hero() {
 
 export function TopChoices() {
   const [selected, setSelected] = useState(0);
-  const hotels = [
-    ...topHotels.slice(selected),
-    ...topHotels.slice(0, selected),
-  ];
+  const shown = choices[selected].top.map((slug) =>
+    hotels.find((hotel) => hotel.slug === slug)!,
+  );
 
   return (
     <section
@@ -169,15 +160,13 @@ export function TopChoices() {
         ))}
       </div>
       <CardCarousel key={selected} variant="top" label="hotels">
-        {hotels.map((hotel) => (
-          <article className="top-card" key={hotel.name}>
+        {shown.map((hotel) => (
+          <article className="top-card" key={hotel.slug}>
             <a
-              href={
-                "/hotel/" +
-                hotel.slug +
-                "?" +
-                stayQuery({ ...defaultStay, destination: hotel.city })
-              }
+              href={hotelHref(hotel.slug, {
+                ...defaultStay,
+                destination: hotel.city,
+              })}
             >
               <Photo
                 asset={hotel.photo}
@@ -187,12 +176,18 @@ export function TopChoices() {
               <h3>{hotel.name}</h3>
             </a>
             <p className="top-rating">
-              <Stars rating={hotel.rating} /> {hotel.rating.toFixed(1)}{" "}
-              <span>・{hotel.reviews} reviews</span>
+              <Stars rating={hotel.rating} /> {hotel.rating.toFixed(1)}
+              <span>
+                ・
+                {hotel.reviews < 1000
+                  ? hotel.reviews
+                  : Math.round(hotel.reviews / 1000) + "k"}{" "}
+                reviews
+              </span>
             </p>
             <p className="top-price">
-              {money(hotel.price)}{" "}
-              {"was" in hotel && <del>{money(hotel.was!)}</del>}
+              {money(hotel.price)}
+              {hotel.was && <del>{money(hotel.was)}</del>}
             </p>
           </article>
         ))}

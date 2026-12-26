@@ -11,14 +11,13 @@ export default function LoginPage() {
     <div className="login-page">
       <Header login />
       <main id="main" className="site-container login-layout">
-        <picture className="login-image-wrap">
+        <picture className="login-image">
           <source
             media="(max-width: 767px)"
             srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
           />
           <Photo
             asset="login"
-            className="login-image"
             priority
             sizes="(min-width: 1024px) 64vw, 100vw"
           />
@@ -28,7 +27,7 @@ export default function LoginPage() {
           <p>Discover your dream destination and hotel on ALOHA.com</p>
         </div>
         <a className="login-location" href="/results?destination=Osaka">
-          <Icon name="pin" size={20} /> Osaka Castel, Japan
+          <Icon name="pin" size={18} /> Osaka Castel, Japan
         </a>
         <LoginForm />
       </main>

@@ -112,7 +112,7 @@ export function LegalSections({ sections }: { sections: LegalSection[] }) {
 
 export function FaqList() {
   return (
-    <div className="faq-groups">
+    <>
       {faqGroups.map((group) => (
         <section
           key={group.id}
@@ -138,6 +138,6 @@ export function FaqList() {
           ))}
         </section>
       ))}
-    </div>
+    </>
   );
 }

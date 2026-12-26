@@ -34,10 +34,7 @@ function readGuest() {
 function BookingSummary({ stay, booking }: { stay: Stay; booking: Booking }) {
   const [expanded, setExpanded] = useState(false);
   return (
-    <aside
-      className={"booking-summary" + (expanded ? " is-expanded" : "")}
-      aria-label="Booking summary"
-    >
+    <aside className="booking-summary" aria-label="Booking summary">
       <button
         className="booking-toggle"
         type="button"
@@ -49,44 +46,46 @@ function BookingSummary({ stay, booking }: { stay: Stay; booking: Booking }) {
           Total <strong>{money(booking.total)}</strong>
         </span>
         <span>
-          Detail <Icon name="down" size={20} />
+          Detail <Icon name="down" />
         </span>
       </button>
       <div id="booking-details" className="booking-details">
-        <section>
-          <h2>Booking details</h2>
-          <p>
-            {dateLabel(stay.checkIn)} {stay.checkIn.slice(0, 4)} -{" "}
-            {dateLabel(stay.checkOut)} {stay.checkOut.slice(0, 4)}・
-            {nightLabel(nights(stay))}
-          </p>
-          <p>{guestLabel(stay)}</p>
-          <p>{booking.hotel.name}</p>
-        </section>
-        <section>
-          <h2>Price summary</h2>
-          <dl>
-            {booking.rooms.map((room) => (
-              <div key={room.id}>
-                <dt>
-                  {room.name}
-                  {room.quantity > 1 ? " × " + room.quantity : ""}
-                </dt>
-                <dd>{money(room.price * nights(stay) * room.quantity)}</dd>
+        <div>
+          <section>
+            <h2>Booking details</h2>
+            <p>
+              {dateLabel(stay.checkIn)} {stay.checkIn.slice(0, 4)} -{" "}
+              {dateLabel(stay.checkOut)} {stay.checkOut.slice(0, 4)}・
+              {nightLabel(nights(stay))}
+            </p>
+            <p>{guestLabel(stay)}</p>
+            <p>{booking.hotel}</p>
+          </section>
+          <section>
+            <h2>Price summary</h2>
+            <dl>
+              {booking.rooms.map((room) => (
+                <div key={room.id}>
+                  <dt>
+                    {room.name}
+                    {room.quantity > 1 ? " × " + room.quantity : ""}
+                  </dt>
+                  <dd>{money(room.price * nights(stay) * room.quantity)}</dd>
+                </div>
+              ))}
+              <div>
+                <dt>VAT (7%)</dt>
+                <dd>{money(booking.tax)}</dd>
               </div>
-            ))}
-            <div>
-              <dt>VAT (7%)</dt>
-              <dd>{money(booking.tax)}</dd>
-            </div>
-            <div>
-              <dt>Property service charge</dt>
-              <dd>{money(booking.charge)}</dd>
-            </div>
-          </dl>
-        </section>
-        <div className="booking-total">
-          Total <strong>{money(booking.total)}</strong>
+              <div>
+                <dt>Property service charge</dt>
+                <dd>{money(booking.charge)}</dd>
+              </div>
+            </dl>
+          </section>
+          <div className="booking-total">
+            Total <strong>{money(booking.total)}</strong>
+          </div>
         </div>
       </div>
     </aside>
@@ -140,6 +139,9 @@ export function Checkout({
                   setGuest({ ...guest, [key]: event.target.value })
                 }
                 required={key !== "phone"}
+                // A name of spaces only would pass `required`
+                pattern={key === "name" ? ".*\\S.*" : undefined}
+                title={key === "name" ? "Enter your name" : undefined}
                 maxLength={120}
               />
             </label>

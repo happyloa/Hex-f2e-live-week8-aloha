@@ -18,51 +18,49 @@ export const destinations = [
   { city: "Bangkok", country: "Thailand", photo: "bangkok", count: 3240 },
 ];
 
+/** Tabs of Top Choices. Bali opens first with the four cards of the design */
 export const choices = [
-  { city: "Bali", country: "Indonesia", count: 128 },
-  { city: "Okinawa", country: "Japan", count: 67 },
-  { city: "Taipei", country: "Taiwan", count: 53 },
+  {
+    city: "Bali",
+    country: "Indonesia",
+    count: 128,
+    top: [
+      "hotel-aqua",
+      "mr-kawasaki-inn",
+      "weekly-paradise",
+      "beast-hotel",
+      "seminyak-garden-villas",
+      "sanur-beach-house",
+    ],
+  },
+  {
+    city: "Okinawa",
+    country: "Japan",
+    count: 67,
+    top: [
+      "mr-kawasaki-inn",
+      "kokusai-street-hotel",
+      "chatan-sunset-rooms",
+      "onna-bay-resort",
+      "shuri-stone-house",
+    ],
+  },
+  {
+    city: "Taipei",
+    country: "Taiwan",
+    count: 53,
+    top: [
+      "beast-hotel",
+      "dihua-street-house",
+      "xinyi-view-hotel",
+      "ximen-corner-rooms",
+      "beitou-spring-inn",
+    ],
+  },
 ];
 
-export const topHotels = [
-  {
-    slug: "hotel-aqua",
-    name: "Hotel Aqua",
-    city: "Bali",
-    photo: "top1",
-    rating: 5,
-    reviews: "2k",
-    price: 2480,
-    was: 3980,
-  },
-  {
-    slug: "mr-kawasaki-inn",
-    name: "Mr. Kawasaki Inn",
-    city: "Okinawa",
-    photo: "top2",
-    rating: 4,
-    reviews: "500",
-    price: 3380,
-  },
-  {
-    slug: "weekly-paradise",
-    name: "Weekly Paradise",
-    city: "Bali",
-    photo: "top3",
-    rating: 4,
-    reviews: "470",
-    price: 4780,
-  },
-  {
-    slug: "beast-hotel",
-    name: "Beast Hotel",
-    city: "Taipei",
-    photo: "top4",
-    rating: 4,
-    reviews: "283",
-    price: 1980,
-  },
-];
+/** Every place a stay can be searched for */
+export const cities = [...destinations, ...choices];
 
 export const stories = [
   {
@@ -337,6 +335,169 @@ const moreHotels: Hotel[] = [
     price: 1980,
     tags: [free],
     features: [wifi],
+    type: "Hotel",
+  },
+  {
+    slug: "seminyak-garden-villas",
+    name: "Seminyak Garden Villas",
+    city: "Bali",
+    photo: "rachada2",
+    area: "Seminyak",
+    distance: 2.6,
+    room: "Deluxe Double Room",
+    bed: king,
+    rating: 5,
+    reviews: 318,
+    price: 5260,
+    was: 5980,
+    tags: [free],
+    features: [breakfast, wifi, pool],
+    type: "Unique",
+  },
+  {
+    slug: "sanur-beach-house",
+    name: "Sanur Beach House",
+    city: "Bali",
+    photo: "bangkapi",
+    area: "Sanur",
+    distance: 4.2,
+    room: "Standard Double Room",
+    bed: double,
+    rating: 4,
+    reviews: 154,
+    price: 2360,
+    tags: [free, noPay],
+    features: [wifi],
+    type: "Apartment",
+  },
+  {
+    slug: "kokusai-street-hotel",
+    name: "Kokusai Street Hotel",
+    city: "Okinawa",
+    photo: "chatuchack1",
+    area: "Naha",
+    distance: 0.6,
+    room: "Standard Double Room",
+    bed: double,
+    rating: 4,
+    reviews: 392,
+    price: 2790,
+    was: 3200,
+    tags: [free],
+    features: [breakfast, wifi],
+    type: "Hotel",
+  },
+  {
+    slug: "chatan-sunset-rooms",
+    name: "Chatan Sunset Rooms",
+    city: "Okinawa",
+    photo: "roomb",
+    area: "Chatan",
+    distance: 15,
+    room: "Deluxe Double Room",
+    bed: king,
+    rating: 5,
+    reviews: 147,
+    price: 3640,
+    tags: [noPay],
+    features: [wifi, pool],
+    type: "Apartment",
+  },
+  {
+    slug: "onna-bay-resort",
+    name: "Onna Bay Resort",
+    city: "Okinawa",
+    photo: "rachada2",
+    area: "Onna",
+    distance: 38,
+    room: "Deluxe Double Room",
+    bed: king,
+    rating: 5,
+    reviews: 608,
+    price: 6120,
+    tags: [free],
+    features: [breakfast, wifi, pool],
+    type: "Hotel",
+  },
+  {
+    slug: "shuri-stone-house",
+    name: "Shuri Stone House",
+    city: "Okinawa",
+    photo: "dindaeng1",
+    area: "Shuri",
+    distance: 5.1,
+    room: "Twin Room",
+    bed: twins,
+    rating: 4,
+    reviews: 83,
+    price: 2480,
+    tags: [free, noPay],
+    features: [breakfast],
+    type: "Unique",
+  },
+  {
+    slug: "dihua-street-house",
+    name: "Dihua Street House",
+    city: "Taipei",
+    photo: "phaya",
+    area: "Datong",
+    distance: 2.4,
+    room: "Standard Double Room",
+    bed: double,
+    rating: 5,
+    reviews: 196,
+    price: 2860,
+    tags: [free],
+    features: [breakfast, wifi],
+    type: "Unique",
+  },
+  {
+    slug: "xinyi-view-hotel",
+    name: "Xinyi View Hotel",
+    city: "Taipei",
+    photo: "rangrak",
+    area: "Xinyi",
+    distance: 4.5,
+    room: "Deluxe Double Room",
+    bed: king,
+    rating: 5,
+    reviews: 521,
+    price: 4380,
+    was: 4900,
+    tags: [free, noPay],
+    features: [breakfast, wifi, pool],
+    type: "Hotel",
+  },
+  {
+    slug: "ximen-corner-rooms",
+    name: "Ximen Corner Rooms",
+    city: "Taipei",
+    photo: "rooma",
+    area: "Wanhua",
+    distance: 1.3,
+    room: "Twin Room",
+    bed: twins,
+    rating: 4,
+    reviews: 344,
+    price: 2140,
+    tags: [noPay],
+    features: [wifi],
+    type: "Apartment",
+  },
+  {
+    slug: "beitou-spring-inn",
+    name: "Beitou Spring Inn",
+    city: "Taipei",
+    photo: "chatuchack2",
+    area: "Beitou",
+    distance: 11,
+    room: "Deluxe Twin Room",
+    bed: twins,
+    rating: 4,
+    reviews: 207,
+    price: 3560,
+    tags: [free],
+    features: [breakfast, pool],
     type: "Hotel",
   },
   {
@@ -656,19 +817,18 @@ export const hotels: Hotel[] = [
 ];
 
 export function cityCount(city: string) {
-  return [...destinations, ...choices].find((item) => item.city === city)
-    ?.count;
+  return cities.find((item) => item.city === city)?.count;
 }
 
 export const features = [
   ["wifi", "Wi-Fi"],
   ["breakfast", "Breakfast"],
   ["tv", "Television"],
-  ["air", "Air conditioner"],
-  ["service", "Room service"],
-  ["smokeFree", "Smoke free"],
+  ["air", "Air Conditioner"],
+  ["service", "Room Service"],
+  ["smokeFree", "Smoke Free"],
   ["fridge", "Refrigerator"],
-  ["bar", "Mini bar"],
+  ["bar", "Mini Bar"],
 ] as const;
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
@@ -712,21 +872,14 @@ export function guestLabel(stay: Stay) {
 }
 
 export function locationLabel(city: string) {
-  const destination = [...destinations, ...choices].find(
-    (item) => item.city === city,
-  );
+  const destination = cities.find((item) => item.city === city);
   return destination ? destination.city + ", " + destination.country : city;
 }
 
 export function readStay(query: Query): Stay {
-  const known = [
-    ...destinations.map(({ city }) => city),
-    ...choices.map(({ city }) => city),
-  ];
   const destination =
-    typeof query.destination === "string" && known.includes(query.destination)
-      ? query.destination
-      : defaultStay.destination;
+    cities.find(({ city }) => city === query.destination)?.city ??
+    defaultStay.destination;
   const validDate = (value: unknown): value is string =>
     typeof value === "string" &&
     /^\d{4}-\d{2}-\d{2}$/.test(value) &&
@@ -757,4 +910,8 @@ export function stayQuery(stay: Stay) {
     adults: String(stay.adults),
     rooms: String(stay.rooms),
   });
+}
+
+export function hotelHref(slug: string, stay: Stay) {
+  return "/hotel/" + slug + "?" + stayQuery(stay);
 }

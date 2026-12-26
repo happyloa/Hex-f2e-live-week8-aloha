@@ -69,12 +69,15 @@ export function Rooms({
               <h3>{room.name}</h3>
               <p>{room.bed}</p>
               <ul className="amenities">
-                {room.features.map((feature) => (
-                  <li key={feature}>
-                    <Icon name={features[feature][0]} size={18} />
-                    <span>{features[feature][1]}</span>
-                  </li>
-                ))}
+                {room.features.map((feature) => {
+                  const [icon, label] = features[feature];
+                  return (
+                    <li key={feature} className={"amenity-" + icon}>
+                      <Icon name={icon} size={18} />
+                      <span>{label}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>
@@ -84,13 +87,16 @@ export function Rooms({
             aria-label={"Sleeps " + room.sleeps}
           >
             {Array.from({ length: room.sleeps }, (_, person) => (
-              <Icon key={person} name="person" size={20} />
+              <Icon key={person} name="person" />
             ))}
           </div>
           <div className="room-price">
             {room.was && <del>{money(room.was)}</del>}
-            <strong className={room.was ? "text-brand" : undefined}>
-              {money(room.price)}
+            <strong>
+              TWD{" "}
+              <span className={room.was ? "text-brand" : undefined}>
+                {money(room.price).slice(4)}
+              </span>
             </strong>
             <small>per night</small>
           </div>
@@ -107,7 +113,7 @@ export function Rooms({
                 )
               }
             >
-              <Icon name="minus" size={21} />
+              <Icon name="minus" />
             </button>
             <output aria-label={room.name + " quantity"}>
               {counts[index]}
@@ -124,7 +130,7 @@ export function Rooms({
                 )
               }
             >
-              <Icon name="plus" size={21} />
+              <Icon name="plus" />
             </button>
           </div>
         </article>

@@ -10,7 +10,7 @@ export const supportEmail = "support@aloha.example";
 export const legalUpdated = "1 June 2020";
 
 /** A string is a paragraph; a string array is a bulleted list. */
-export type Block = string | string[];
+type Block = string | string[];
 export type LegalSection = { id: string; title: string; body: Block[] };
 
 export const faqGroups = [

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useSlides, useSwipe } from "./carousel";
+import { Dialog, openDialog } from "./dialog";
 import { Icon } from "./icon";
 import { Photo } from "./photo";
 
@@ -21,10 +22,10 @@ export function Gallery({
   const [previewAsset, previewAlt] = photos[preview.index];
   const [asset, alt] = photos[lightbox.index];
 
-  function show(start: number) {
+  function show(start: number, opener: HTMLElement) {
     lightbox.goTo(start);
     setOpened(true);
-    gallery.current?.showModal();
+    openDialog(gallery, opener);
   }
 
   return (
@@ -34,18 +35,12 @@ export function Gallery({
         role="region"
         aria-label="Hotel photos"
         aria-roledescription="carousel"
-        {...previewSwipe.handlers}
+        {...previewSwipe}
       >
         <button
           type="button"
           className="gallery-main"
-          onClick={() => {
-            if (previewSwipe.swiped.current) {
-              previewSwipe.swiped.current = false;
-              return;
-            }
-            show(preview.index);
-          }}
+          onClick={(event) => show(preview.index, event.currentTarget)}
           aria-label="Open hotel photo gallery"
         >
           <Photo
@@ -53,7 +48,7 @@ export function Gallery({
             className={preview.motionClass.trim() || undefined}
             asset={previewAsset}
             alt={previewAlt}
-            sizes="(min-width: 1024px) 635px, (min-width: 768px) 55vw, 100vw"
+            sizes="(min-width: 1024px) 635px, (min-width: 768px) 51vw, 100vw"
             priority={preview.index === 0}
             loading="eager"
           />
@@ -63,26 +58,23 @@ export function Gallery({
             className={"gallery-thumb gallery-thumb-" + (number + 1)}
             type="button"
             key={thumb}
-            onClick={() => show(number + 1)}
+            onClick={(event) => show(number + 1, event.currentTarget)}
             aria-label={"View " + description}
           >
-            <picture>
-              <source
-                media="(max-width: 767px)"
-                srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-              />
-              <Photo
-                asset={thumb}
-                sizes={
-                  number === 0
-                    ? "(min-width: 1024px) 465px, 45vw"
-                    : "(min-width: 1024px) 230px, 22vw"
-                }
-              />
-            </picture>
+            <Photo
+              asset={thumb}
+              sizes={
+                number === 0
+                  ? "(min-width: 1024px) 467px, 39vw"
+                  : "(min-width: 1024px) 246px, 21vw"
+              }
+            />
           </button>
         ))}
-        <button className="button gallery-all" onClick={() => show(0)}>
+        <button
+          className="button gallery-all"
+          onClick={(event) => show(0, event.currentTarget)}
+        >
           See all {photos.length} photos
         </button>
         <button
@@ -100,7 +92,7 @@ export function Gallery({
           <Icon name="right" />
         </button>
       </div>
-      <dialog
+      <Dialog
         className="panel-dialog gallery-dialog"
         ref={gallery}
         aria-labelledby="gallery-title"
@@ -123,7 +115,7 @@ export function Gallery({
           </button>
         </div>
         {opened && (
-          <div className="gallery-stage" {...lightboxSwipe.handlers}>
+          <div className="gallery-stage" {...lightboxSwipe}>
             <Photo
               key={asset}
               className={lightbox.motionClass.trim() || undefined}
@@ -153,7 +145,7 @@ export function Gallery({
             <Icon name="right" />
           </button>
         </div>
-      </dialog>
+      </Dialog>
     </>
   );
 }

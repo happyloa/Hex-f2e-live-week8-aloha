@@ -6,6 +6,7 @@ import { Photo } from "@/components/photo";
 import { SearchBar } from "@/components/search-bar";
 import { ScrollMotion } from "@/components/scroll-motion";
 import { SiteShell } from "@/components/site-shell";
+import "./home.css";
 
 export default function Home() {
   return (

@@ -11,11 +11,12 @@ export default async function ResultsPage({
 }: {
   searchParams: Promise<Query>;
 }) {
-  const stay = readStay(await searchParams);
+  const query = await searchParams;
+  const stay = readStay(query);
   return (
     <SiteShell subscribe="inline">
       <SearchBar stay={stay} />
-      <Results stay={stay} />
+      <Results stay={stay} query={query} />
     </SiteShell>
   );
 }

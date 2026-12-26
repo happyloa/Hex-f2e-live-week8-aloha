@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Icon } from "./icon";
+import { MobileMenu } from "./mobile-menu";
 import { Photo } from "./photo";
 import { Subscribe } from "./subscribe";
 
@@ -18,25 +19,9 @@ export function Header({
         Skip to content
       </a>
       <div className="site-container header-row">
-        {!login && (
-          <details className="header-menu">
-            <summary aria-label="Open navigation">
-              <Icon name="menu" />
-            </summary>
-            <nav aria-label="Mobile navigation">
-              <a href="/">Homepage</a>
-              <a href="/results">Find hotels</a>
-              {member ? (
-                <a href="/member">My Bookings</a>
-              ) : (
-                <a href="/info/sign-up">Sign up</a>
-              )}
-              <a href="/info/language">English</a>
-            </nav>
-          </details>
-        )}
+        {!login && <MobileMenu member={member} />}
         <a className="logo" href="/" aria-label="ALOHA homepage">
-          <img src="/img/logo-aloha.svg" alt="ALOHA" width="96" height="28" />
+          <img src="/img/logo-aloha.svg" alt="ALOHA" width="96" height="24" />
         </a>
         {login ? (
           <a className="login-close" href="/" aria-label="Close login">
@@ -45,12 +30,12 @@ export function Header({
         ) : (
           <nav className="header-links" aria-label="Main navigation">
             <a
-              className="header-desktop inline-flex items-center gap-0.5"
+              className="header-desktop"
               href="/info/language"
               aria-label="Language"
             >
               <Icon name="globe" />
-              <Icon name="caret" size={16} />
+              <Icon name="caret" />
             </a>
             {member ? (
               <a
@@ -58,10 +43,9 @@ export function Header({
                 href="/member"
                 aria-label="David Lin account"
               >
-                <Photo asset="profile" alt="" sizes="32px" />
-                <span className="header-desktop">David Lin</span>
+                <Photo asset="profile" alt="" sizes="24px" />
                 <span className="header-desktop">
-                  <Icon name="caret" size={16} />
+                  David Lin <Icon name="caret" />
                 </span>
               </a>
             ) : (
@@ -79,9 +63,21 @@ export function Header({
   );
 }
 
-export function Footer({ compact = false }: { compact?: boolean }) {
+function Footer({
+  compact = false,
+  lined = false,
+}: {
+  compact?: boolean;
+  lined?: boolean;
+}) {
   return (
-    <footer className={"site-footer" + (compact ? " footer-compact" : "")}>
+    <footer
+      className={
+        "site-footer" +
+        (compact ? " footer-compact" : "") +
+        (lined ? " footer-lined" : "")
+      }
+    >
       <div
         className={
           compact
@@ -100,12 +96,10 @@ export function Footer({ compact = false }: { compact?: boolean }) {
         {!compact && (
           <nav className="footer-preferences" aria-label="Preferences">
             <a href="/info/language">
-              <Icon name="globe" size={20} /> English{" "}
-              <Icon name="caret" size={14} />
+              <Icon name="globe" /> English <Icon name="caret" />
             </a>
             <a href="/info/currency">
-              <Icon name="dollar" size={20} /> TWD{" "}
-              <Icon name="caret" size={14} />
+              <Icon name="dollar" /> TWD <Icon name="caret" />
             </a>
           </nav>
         )}
@@ -132,7 +126,7 @@ export function SiteShell({
         {children}
       </main>
       {subscribe && <Subscribe wide={subscribe === "wide"} />}
-      <Footer compact={compact} />
+      <Footer compact={compact} lined={compact || member} />
     </>
   );
 }

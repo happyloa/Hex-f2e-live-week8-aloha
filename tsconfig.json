@@ -8,10 +8,9 @@
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["node", "vite/client"],
+    "types": ["node", "vite/client", "vinext/types"],
     "paths": {
-      "@/*": ["./*"],
-      "next/navigation": ["./node_modules/vinext/dist/shims/navigation.d.ts"]
+      "@/*": ["./*"]
     }
   },
   "include": ["app", "components", "lib", "vite.config.ts"]

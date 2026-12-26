@@ -8,7 +8,7 @@ import {
   type Stay,
 } from "./catalog";
 
-export type RoomType = {
+type RoomType = {
   id: string;
   name: string;
   photo: string;
@@ -301,7 +301,10 @@ function generatedDetails(hotel: Hotel) {
       perks[0][0].toUpperCase() +
       perks[0].slice(1) +
       (perks.length > 1
-        ? perks.slice(1, -1).map((perk) => ", " + perk).join("") +
+        ? perks
+            .slice(1, -1)
+            .map((perk) => ", " + perk)
+            .join("") +
           ", and " +
           perks.at(-1)
         : "") +
@@ -333,7 +336,7 @@ function generatedDetails(hotel: Hotel) {
   };
 }
 
-export const hotelProfiles: HotelProfile[] = hotels.map((hotel) => ({
+const hotelProfiles: HotelProfile[] = hotels.map((hotel) => ({
   slug: hotel.slug,
   name: hotel.name,
   city: hotel.city,
@@ -357,10 +360,6 @@ export const hotelProfiles: HotelProfile[] = hotels.map((hotel) => ({
 
 export function hotelBySlug(slug: unknown) {
   return hotelProfiles.find((hotel) => hotel.slug === slug);
-}
-
-export function hotelHref(slug: string, stay: Stay) {
-  return "/hotel/" + slug + "?" + stayQuery(stay);
 }
 
 export function reservation(stay: Stay, query: Query) {
@@ -388,9 +387,8 @@ export function reservation(stay: Stay, query: Query) {
   params.set("hotel", hotel.slug);
   rooms.forEach(({ id, quantity }) => params.set(id, String(quantity)));
   return {
-    hotel: { slug: hotel.slug, name: hotel.name },
+    hotel: hotel.name,
     rooms,
-    subtotal,
     tax,
     charge,
     total: subtotal + tax + charge,
