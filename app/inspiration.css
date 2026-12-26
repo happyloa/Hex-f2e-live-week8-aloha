@@ -17,6 +17,9 @@
   .article-grid {
     @apply grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-[30px];
   }
+  .article-pair {
+    @apply md:grid-cols-2;
+  }
   .article-card {
     min-width: 0;
   }
@@ -44,16 +47,16 @@
   }
   .article-hero::before {
     content: "";
-    @apply absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/30 to-black/10;
+    @apply absolute inset-0 -z-10 bg-linear-to-t from-black/75 via-black/50 to-black/10;
   }
   .article-hero-text {
     @apply pb-6 md:pb-12;
   }
   .article-back {
-    @apply mb-3 inline-flex items-center gap-1 text-sm font-bold text-white/85 md:mb-6;
+    @apply mb-3 inline-flex items-center gap-1 text-sm font-bold md:mb-6;
   }
   .article-back:hover {
-    @apply text-white underline;
+    @apply underline;
   }
   .article-hero .article-meta {
     @apply text-xs font-bold tracking-wide uppercase;

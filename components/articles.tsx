@@ -11,14 +11,19 @@ export function ArticleGrid({
   headingLevel?: 2 | 3;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
+  const pair = articles.length === 2;
   return (
-    <div className="article-grid">
+    <div className={"article-grid" + (pair ? " article-pair" : "")}>
       {articles.map((article) => (
         <article className="article-card" key={article.slug}>
           <a href={"/inspiration/" + article.slug}>
             <Photo
               asset={article.photo}
-              sizes="(min-width: 1024px) 350px, (min-width: 768px) 45vw, 92vw"
+              sizes={
+                pair
+                  ? "(min-width: 768px) 540px, 92vw"
+                  : "(min-width: 768px) 350px, 92vw"
+              }
             />
             <p className="article-meta">
               {article.country}・{article.minutes} min read

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   dateLabel,
   guestLabel,
@@ -20,14 +20,18 @@ const sampleGuest: Guest = {
   phone: "+886 9 32 456 789",
 };
 const emptyGuest: Guest = { name: "", email: "", phone: "" };
-const guestStorageKey = "aloha-demo-reservation";
+const guestStorageKey = "aloha-demo-booking";
 
-function readGuest() {
+/** Null when nobody has booked in this tab, or when the booking is another one than `query` */
+function readGuest(query?: string) {
   try {
     const value = sessionStorage.getItem(guestStorageKey);
-    return value ? (JSON.parse(value) as Guest) : null;
+    if (!value) return null;
+    const saved = JSON.parse(value) as { guest: Guest; query: string };
+    return query && saved.query !== query ? null : saved.guest;
   } catch {
-    return null;
+    // Storage is blocked, so the booking may well exist
+    return emptyGuest;
   }
 }
 
@@ -122,7 +126,10 @@ export function Checkout({
           onSubmit={(event) => {
             event.preventDefault();
             try {
-              sessionStorage.setItem(guestStorageKey, JSON.stringify(guest));
+              sessionStorage.setItem(
+                guestStorageKey,
+                JSON.stringify({ guest, query: booking.query }),
+              );
             } catch {}
             window.location.assign("/reserve/success?" + booking.query);
           }}
@@ -163,40 +170,50 @@ export function Checkout({
 export function Confirmation({
   stay,
   booking,
-  example = false,
+  example,
+  empty,
 }: {
   stay: Stay;
   booking: Booking;
-  example?: boolean;
+  example: boolean;
+  /** Shown instead when this tab has no booking, as with a shared link */
+  empty: ReactNode;
 }) {
-  const [guest, setGuest] = useState<Guest | null>(null);
+  // Undefined until the browser has looked for the guest
+  const [guest, setGuest] = useState<Guest | null | undefined>(
+    example ? sampleGuest : undefined,
+  );
   useEffect(() => {
-    if (!example) setGuest(readGuest());
-  }, [example]);
-  const display = guest ?? sampleGuest;
+    if (!example) setGuest(readGuest(booking.query));
+  }, [example, booking.query]);
+  if (guest === null) return empty;
   return (
-    <div className="checkout-container confirmation">
+    <div
+      className={
+        "checkout-container confirmation" + (guest ? "" : " invisible")
+      }
+    >
       <h1>Reservation received!</h1>
       <div className="confirmation-details">
         <dl className="confirmation-group">
           <div>
             <dt>Guest</dt>
-            <dd>{display.name}</dd>
+            <dd>{guest?.name || "—"}</dd>
           </div>
           <div>
             <dt>Email</dt>
             <dd>
-              {display.email}
+              {guest?.email || "—"}
               <small>
-                {guest
-                  ? "Demo confirmation for this address"
-                  : "Confirmation email sent to this address"}
+                {example
+                  ? "Confirmation email sent to this address"
+                  : "This demo does not send emails"}
               </small>
             </dd>
           </div>
           <div>
             <dt>Phone</dt>
-            <dd>{display.phone || "—"}</dd>
+            <dd>{guest?.phone || "—"}</dd>
           </div>
         </dl>
         <dl className="confirmation-group">

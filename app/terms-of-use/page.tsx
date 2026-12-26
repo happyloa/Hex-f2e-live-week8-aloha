@@ -5,7 +5,7 @@ import "../legal.css";
 export const metadata = {
   title: "Terms of use",
   description:
-    "The terms that apply when you search, book or create an account on ALOHA.",
+    "What applies when you use the ALOHA booking demo, and what the site does not do.",
 };
 
 export default function TermsPage() {
@@ -14,7 +14,6 @@ export default function TermsPage() {
       slug="terms-of-use"
       lead={"Last updated " + legalUpdated}
       anchors={termsSections}
-      notice
     >
       <LegalSections sections={termsSections} />
     </LegalLayout>

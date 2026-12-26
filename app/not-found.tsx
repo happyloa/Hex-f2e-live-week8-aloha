@@ -1,15 +1,19 @@
+import { Placeholder } from "@/components/placeholder";
 import { SiteShell } from "@/components/site-shell";
+
+export const metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
     <SiteShell>
-      <section className="site-container placeholder">
-        <h1>Page unavailable</h1>
-        <p>The page you requested could not be found.</p>
-        <a className="button" href="/">
-          Back to homepage
-        </a>
-      </section>
+      <Placeholder
+        title="Page not found"
+        text="The address may be mistyped, or the page may have moved."
+        links={[
+          { href: "/results", label: "Find hotels" },
+          { href: "/", label: "Back to homepage" },
+        ]}
+      />
     </SiteShell>
   );
 }

@@ -265,11 +265,17 @@
   .dialog-heading h2 {
     @apply text-2xl;
   }
+  main:has(> .placeholder) {
+    @apply grid items-center;
+  }
   .placeholder {
-    @apply grid justify-items-start gap-5 py-16 text-text;
+    @apply grid max-w-[570px] justify-items-center gap-4 py-16 text-center text-text;
   }
   .placeholder h1 {
     @apply text-title text-ink;
+  }
+  .placeholder > div {
+    @apply mt-4 flex w-full flex-col gap-2 md:w-auto md:flex-row;
   }
 }
 

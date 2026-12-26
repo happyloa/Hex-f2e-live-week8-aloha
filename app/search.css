@@ -45,13 +45,13 @@
     @apply flex h-[49px] items-stretch text-xs text-text md:hidden;
   }
   .mobile-stay button {
-    @apply flex-1 whitespace-nowrap;
+    @apply flex-1 text-balance;
   }
   .mobile-stay button + button {
     background: linear-gradient(white, white) left / 1px 33px no-repeat;
   }
   .mobile-stay-detail {
-    @apply mx-[15px] h-14;
+    @apply mr-[7px] ml-[15px] h-14;
   }
   .mobile-stay-detail a {
     @apply mr-2 flex items-center text-black;

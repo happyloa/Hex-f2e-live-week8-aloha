@@ -4,7 +4,6 @@ import { SiteShell } from "./site-shell";
 import {
   faqGroups,
   legalPages,
-  supportEmail,
   type LegalSection,
   type LegalSlug,
 } from "@/lib/legal";
@@ -15,16 +14,28 @@ export function LegalLayout({
   slug,
   lead,
   anchors,
-  notice = false,
   children,
 }: {
   slug: LegalSlug;
   lead: ReactNode;
   anchors: Anchor[];
-  notice?: boolean;
   children: ReactNode;
 }) {
   const title = legalPages.find((page) => page.slug === slug)!.title;
+  const next =
+    slug === "faqs"
+      ? {
+          title: "Ready to choose a room?",
+          text: "Start with a destination, dates and guests.",
+          href: "/#main",
+          label: "Search hotels",
+        }
+      : {
+          title: "Still have questions?",
+          text: "The FAQs cover booking, prices and changes.",
+          href: "/faqs",
+          label: "Read the FAQs",
+        };
   return (
     <SiteShell>
       <header className="legal-hero">
@@ -59,23 +70,18 @@ export function LegalLayout({
           </nav>
         </aside>
         <div className="legal-content">
-          {notice && (
-            <p className="legal-notice">
-              ALOHA is a front-end practice project. No real bookings, payments
-              or accounts are made on this site.
-            </p>
-          )}
+          <p className="legal-notice">
+            ALOHA is a front-end practice project. No real bookings, payments or
+            accounts are made on this site.
+          </p>
           {children}
           <section className="legal-help" aria-labelledby="legal-help-title">
             <div>
-              <h2 id="legal-help-title">Still have questions?</h2>
-              <p>Write to us at {supportEmail}.</p>
+              <h2 id="legal-help-title">{next.title}</h2>
+              <p>{next.text}</p>
             </div>
-            <a
-              className="button button-outline button-small"
-              href={"mailto:" + supportEmail}
-            >
-              Email support
+            <a className="button button-outline button-small" href={next.href}>
+              {next.label}
             </a>
           </section>
         </div>

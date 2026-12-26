@@ -5,7 +5,7 @@ import "../legal.css";
 export const metadata = {
   title: "Privacy policy",
   description:
-    "What information ALOHA collects, where it is kept and who it is shared with.",
+    "What the ALOHA demo asks for, where it is kept and who can see it.",
 };
 
 export default function PrivacyPage() {
@@ -14,7 +14,6 @@ export default function PrivacyPage() {
       slug="privacy-policy"
       lead={"Last updated " + legalUpdated}
       anchors={privacySections}
-      notice
     >
       <LegalSections sections={privacySections} />
     </LegalLayout>

@@ -1,44 +1,114 @@
 # ALOHA 旅館訂房
 
-六角學院切版直播班第八週作業。使用 Vinext 1.4.9、React 19 和 Tailwind CSS 4.3.5 製作旅館訂房網站，部署於 Cloudflare Workers。
+六角學院切版直播班第八週作業。依 Adobe XD 設計稿製作的旅館訂房網站，支援桌機、平板與手機，可以從搜尋目的地、挑選房型一路走到示範訂房。
 
 [線上展示](https://hex-f2e-live-week8-aloha.piafyoyo06.workers.dev) · [Adobe XD 設計稿](https://xd.adobe.com/view/0cf6ec93-07a3-492f-58f2-9767ba1cfdfb-7ac7/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week8-booking)
 
+## 功能特色
+
+- 用目的地、入住與退房日期、人數和房間數搜尋，共有 9 個城市可選，目的地可以輸入文字篩選。
+- 搜尋結果可依優惠、設施、預算、評分和住宿類型篩選，也能依價格或距離排序。條件會記在網址裡，重新整理或按上一頁都會保留。
+- 飯店詳情可放大瀏覽照片。選擇房型與間數後，底部會出現訂房列並即時計算總額。
+- 訂房頁列出房價、7% 稅金與 10% 服務費，送出後顯示訂房資料，也能返回修改。
+- 首頁橫幅與卡片列、飯店照片都可以滑動或用滑鼠拖曳，也有按鈕可以操作。手機版的卡片列只用滑動。
+- 選單、篩選和照片視窗都能只用鍵盤操作，按 Esc 關閉後焦點會回到原本的按鈕。
+
+## 使用技術
+
+| 項目     | 技術                                                                                                   |
+| -------- | ------------------------------------------------------------------------------------------------------ |
+| 框架     | [Vinext](https://github.com/cloudflare/vinext) 1（在 Vite 8 上執行 Next.js App Router 寫法）、React 19 |
+| 樣式     | Tailwind CSS 4                                                                                         |
+| 語言     | TypeScript 7                                                                                           |
+| 部署平台 | Cloudflare Workers                                                                                     |
+| 字型     | Fontsource 5，隨網站提供 Raleway、Open Sans 與 Roboto，不需連線到外部字型服務                          |
+
+## 頁面與流程
+
+| 路徑                         | 內容                                                                                   |
+| ---------------------------- | -------------------------------------------------------------------------------------- |
+| `/`                          | 首頁，含搜尋列、精選飯店、熱門目的地和靈感文章                                         |
+| `/results`                   | 搜尋結果，預設為設計稿的 Bangkok。沒有符合的飯店時會提示清除篩選（提示為設計稿外補做） |
+| `/results?destination=…`     | 其他 8 個城市的結果（設計稿外補做）                                                    |
+| `/hotel/rachada-hotel`       | 設計稿中的飯店詳情與選房                                                               |
+| `/hotel/[slug]`              | 其餘飯店的詳情與選房（設計稿外補做）                                                   |
+| `/reserve`                   | 訂房資料，沒有選房時帶入設計稿的範例訂房                                               |
+| `/reserve/success`           | 訂房完成。沒有訂房時改為引導去找飯店（引導畫面為設計稿外補做）                         |
+| `/reserve/success?example=1` | 設計稿的訂房完成範例，從會員中心進入                                                   |
+| `/login`、`/member`          | 登入、會員中心                                                                         |
+| `/inspiration`               | 靈感文章列表（設計稿外補做）                                                           |
+| `/inspiration/[slug]`        | 3 篇靈感文章（設計稿外補做）                                                           |
+| `/faqs`                      | 常見問題（設計稿外補做）                                                               |
+| `/terms-of-use`              | 使用條款（設計稿外補做）                                                               |
+| `/privacy-policy`            | 隱私權政策（設計稿外補做）                                                             |
+| `/info/[slug]`               | 註冊、語言、幣別、編輯資料、新增付款方式和第二筆訂房（設計稿外補做）                   |
+| 其他網址                     | 404 頁面（設計稿外補做）                                                               |
+
+登入表單接受任何信箱與密碼，送出後會進入範例會員 David Lin 的會員中心。
+
 ## 本機開發
 
-建議使用 `.nvmrc` 指定的 Node.js 24。
+Node.js 版本以 `.nvmrc` 指定的 24 為準。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-`npm run verify` 會檢查型別並建置網站。建置完成後可用 `npm run preview` 預覽。
-
-## 頁面與流程
-
-| 路由                                        | 內容                       |
-| ------------------------------------------- | -------------------------- |
-| `/`                                         | 首頁                       |
-| `/results?destination=…`                    | 搜尋結果，每個城市各有列表 |
-| `/hotel/[slug]`                             | 飯店詳情與選房             |
-| `/reserve`、`/reserve/success`              | 訂房、訂房完成             |
-| `/login`、`/member`                         | 登入、會員中心             |
-| `/inspiration`、`/inspiration/[slug]`       | 靈感文章（設計稿外補做）   |
-| `/faqs`、`/terms-of-use`、`/privacy-policy` | 條款頁（設計稿外補做）     |
-
-全部支援桌機、平板、手機。資料都是前端示範，不會真的訂房、登入或付款；結果頁的頁碼、排序與篩選會記在網址裡，重新整理或按上一頁都會保留；分頁可以操作，但每一頁列出的是同一批示範飯店。設計稿只有連結的項目放在 `/info/[slug]` 佔位頁。
+| 指令              | 作用                                              |
+| ----------------- | ------------------------------------------------- |
+| `npm run dev`     | 啟動開發伺服器，網址會顯示在終端機                |
+| `npm run check`   | 檢查 TypeScript 型別                              |
+| `npm run build`   | 建置網站，輸出到 `dist/`                          |
+| `npm run verify`  | 依序執行型別檢查與建置                            |
+| `npm run preview` | 在本機預覽建置結果，需先執行 `verify` 或 `build`  |
+| `npm run deploy`  | 建置並部署到 Cloudflare Workers，需要有權限的帳號 |
 
 ## 專案結構
 
-- `app/globals.css`：設計 tokens（Raleway、Open Sans、Roboto，主色 `#6C51E2`）與頁首、頁尾、按鈕等共用樣式
-- `app/motion.css`、`app/search.css`：動畫與搜尋列，由 `globals.css` 載入
-- `app/home.css`、`results.css`、`detail.css`、`account.css`、`legal.css`、`inspiration.css`：各頁樣式，只在用到的頁面載入
-- `components/dialog.tsx`、`components/carousel.tsx`：對話框（off canvas 選單、篩選、燈箱共用）與輪播
-- `lib/catalog.ts`：目的地與飯店列表
-- `lib/hotels.ts`：飯店詳情、房型與房價計算
-- `lib/articles.ts`、`lib/legal.ts`：文章與條款頁文案
+| 路徑             | 內容                                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------- |
+| `app/`           | 路由與樣式。`globals.css` 是共用樣式，並載入 `search.css` 與 `motion.css`；其他樣式檔只在用到的頁面載入 |
+| `components/`    | 頁面元件，包含搜尋列、輪播、對話框和各頁的主要區塊                                                      |
+| `lib/`           | 目的地、飯店、房型、文章與條款的資料，以及日期和房價計算                                                |
+| `public/`        | 圖片、網站圖示與靜態檔案的快取設定                                                                      |
+| `wrangler.jsonc` | Worker 名稱、相容日期與靜態檔案設定                                                                     |
+
+## 設計與實作說明
+
+### 樣式
+
+- Tailwind tokens 集中在 `app/globals.css`。主色為 `#6C51E2`，淺紫底為 `#F1F0F8`。
+- 標題使用 Raleway，內文使用 Open Sans，頁首導覽使用 Roboto。
+- 內容寬度最多 1,110 px，手機邊距 15 px，平板以上 39 px。版面在 768 px 與 1024 px 切換。
+- 對話框開啟時會鎖住頁面捲動，並補回捲軸寬度讓版面不位移。
+- 換頁淡入與對話框滑入依 XD 原型使用 0.3 秒。系統開啟減少動態效果時，這些動畫都會停用。
+
+### 與設計稿的差異
+
+- 飯店照片按鈕在設計稿寫 10 張，素材只有 6 張，因此顯示實際張數。
+- 首頁精選飯店在設計稿只有 Bali 的 4 張卡片，其餘卡片以及 Okinawa、Taipei 分頁的內容為補做。
+- 設計稿的飯店詳情預先選了 1 間套房，網站從 0 開始，由使用者自己選。
+- 日期、目的地和人數的選擇視窗沒有設計稿，沿用網站的顏色與按鈕製作。
+
+### 示範資料的限制
+
+- 訂房、登入和訂閱都是前端示範，不會真的訂房、收款或寄信。
+- 訂房人資料保存在瀏覽器的 `sessionStorage`，關閉分頁後就會清除，也不會加入會員中心的訂單。在其他分頁打開訂房完成頁的網址，只會看到沒有訂房的畫面。
+- 結果標題旁的飯店總數來自設計稿或示範設定，實際列出的飯店較少。分頁可以操作，但每一頁都是同一批飯店。
+- 飯店沒有各自的完整照片，不同飯店會共用部分素材。
+
+### 套件版本
+
+- 套件都固定在確切版本，升級後再重新驗證版面。
+- Fontsource 暫時停在第 5 版，第 6 版尚未對照設計稿確認字寬與換行。
+- `@cloudflare/vite-plugin` 暫時停在第 1 版，第 2 版尚未驗證建置與部署。
+- `overrides` 將 Vinext 間接使用的 `fflate` 固定在已修補的版本。
 
 ## 部署
 
-GitHub Actions 會驗證推送到 `main` 的提交，以及以 `main` 為目標的 Pull Request。推送到 `main` 時，Cloudflare Workers Builds 會自動建置並部署。有部署權限時，可在本機建置後執行 `npm run deploy`。
+推送到 `main` 後，Cloudflare Workers Builds 會自動建置並部署，Worker 設定位於 `wrangler.jsonc`。
+
+GitHub Actions 會在推送到 `main`，或開啟以 `main` 為目標的 Pull Request 時執行 `npm run verify`，只做檢查，不會部署。
+
+需要從本機部署時，先執行 `npm run verify` 確認沒有錯誤，再執行 `npm run deploy`。這個指令會重新建置後上傳。

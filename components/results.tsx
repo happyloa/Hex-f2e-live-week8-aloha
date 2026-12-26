@@ -354,6 +354,16 @@ export function Results({ stay, query }: { stay: Stay; query: Query }) {
   useEffect(() => {
     setInteractive(true);
   }, []);
+  useEffect(() => {
+    // Corrects an address that asked for something this page cannot show
+    const url = new URL(window.location.href);
+    const before = url.searchParams.toString();
+    for (const [key, value] of stayQuery(stay))
+      if (url.searchParams.has(key)) url.searchParams.set(key, value);
+    writeView(url.searchParams, view);
+    if (url.searchParams.toString() !== before)
+      window.history.replaceState(window.history.state, "", url);
+  }, []);
   const cityHotels = hotels.filter((hotel) => hotel.city === stay.destination);
   const filterHotels = (values: Filters) =>
     cityHotels.filter((hotel) => {
@@ -454,28 +464,15 @@ export function Results({ stay, query }: { stay: Stay; query: Query }) {
         ))}
         {matching.length === 0 && (
           <div className="empty-result">
-            <h2>
-              {cityHotels.length
-                ? "No stays match these filters"
-                : "No sample listings are available for this destination"}
-            </h2>
-            {cityHotels.length ? (
-              <button
-                className="button button-outline"
-                onClick={() => applyFilters(initialFilters)}
-              >
-                Clear filters
-              </button>
-            ) : (
-              <a
-                className="button button-outline"
-                href={
-                  "/results?" + stayQuery({ ...stay, destination: "Bangkok" })
-                }
-              >
-                Explore Bangkok
-              </a>
-            )}
+            <h2>No stays match these filters</h2>
+            <p>Try fewer filters or a wider budget.</p>
+            <button
+              type="button"
+              className="button button-outline"
+              onClick={() => applyFilters(initialFilters)}
+            >
+              Clear filters
+            </button>
           </div>
         )}
         {unfiltered && page > 1 && (

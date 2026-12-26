@@ -4,7 +4,10 @@ import { readStay, type Query } from "@/lib/catalog";
 import { reservation } from "@/lib/hotels";
 import "../account.css";
 
-export const metadata = { title: "Reservation details" };
+export const metadata = {
+  title: "Reservation details",
+  description: "Check your room and price, then enter your details to reserve.",
+};
 
 export default async function ReservePage({
   searchParams,

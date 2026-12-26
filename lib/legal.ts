@@ -6,8 +6,7 @@ export const legalPages = [
 
 export type LegalSlug = (typeof legalPages)[number]["slug"];
 
-export const supportEmail = "support@aloha.example";
-export const legalUpdated = "1 June 2020";
+export const legalUpdated = "27 December 2026";
 
 /** A string is a paragraph; a string array is a bulleted list. */
 type Block = string | string[];
@@ -22,25 +21,25 @@ export const faqGroups = [
         q: "How do I book a room?",
         a: [
           "Search by destination, dates and guests, then open a hotel. On the hotel page, use the + button to choose how many of each room type you want. A bar at the bottom of the screen shows the total for your stay.",
-          "Select Reserve, enter your name and email, and confirm. The confirmation page lists everything you booked.",
+          "Select Reserve, enter your name and email, and confirm. The confirmation page shows your rooms and dates.",
         ],
       },
       {
         q: "Do I pay when I book?",
         a: [
-          "No. Every reservation on ALOHA is reserve now, pay at stay. You pay the property when you check in.",
+          "No. Every reservation on ALOHA is reserve now, pay at stay, so the site never asks for a card.",
         ],
       },
       {
         q: "What is included in the price?",
         a: [
-          "The nightly rate on the results page covers the room only. At checkout, the price summary adds VAT at 7% and a property service charge of 10% of the room total. The total you see before you confirm is the amount you pay.",
+          "The nightly rate on the results page covers the room only. At checkout, the price summary adds VAT at 7% and a property service charge of 10% of the room total.",
         ],
       },
       {
         q: "Can I book more than one room?",
         a: [
-          "Yes. Pick a quantity for each room type on the hotel page. You can mix room types in one reservation.",
+          "Yes. Pick a quantity for each room type on the hotel page. You can mix room types, up to five rooms in one reservation.",
         ],
       },
     ],
@@ -52,31 +51,31 @@ export const faqGroups = [
       {
         q: "How do I change my reservation?",
         a: [
-          "Select Edit reservation on the confirmation page to go back to the form with your details filled in. Bookings you make while logged in also appear under My Bookings.",
+          "Select Edit reservation on the confirmation page to go back to the form with your details filled in.",
         ],
       },
       {
         q: "Can I cancel for free?",
         a: [
-          "Rooms tagged Free cancellation can be cancelled without a fee before the deadline in your confirmation. For other rooms, the property's own cancellation policy applies. Check the tags on the results page before you book.",
+          "Hotels tagged Free cancellation on the results page can be cancelled without a fee. You can also filter the results by this tag. Reservations made in this demo are not real, so there is nothing to cancel.",
         ],
       },
       {
         q: "What does No prepayment mean?",
         a: [
-          "The property will not take a deposit before you arrive. You pay the full amount at check-in.",
+          "The property does not take a deposit before you arrive. You pay the full amount at check-in.",
         ],
       },
     ],
   },
   {
     id: "account",
-    title: "Account and support",
+    title: "Login and support",
     items: [
       {
         q: "Do I need an account to book?",
         a: [
-          "No. A name and email are enough. With an account, your upcoming and completed stays are listed in My Bookings, and you can save a payment method in your profile.",
+          "No. A name and email are enough. The login form accepts any email and password, and opens the member page of a sample guest. Reservations you make are not added to that page.",
         ],
       },
       {
@@ -84,11 +83,9 @@ export const faqGroups = [
         a: ["For now, ALOHA is in English and prices are shown in TWD."],
       },
       {
-        q: "How do I stop receiving offer emails?",
+        q: "Will ALOHA send me emails?",
         a: [
-          "Every offer email has an unsubscribe link at the bottom. You can also write to " +
-            supportEmail +
-            " and we will remove your address.",
+          "No. The reservation and subscribe forms only show a message on the page.",
         ],
       },
     ],
@@ -100,79 +97,64 @@ export const termsSections: LegalSection[] = [
     id: "using-aloha",
     title: "Using ALOHA",
     body: [
-      "These terms apply when you search, book or create an account on ALOHA. If you do not agree with them, please do not use the site.",
+      "ALOHA shows how a hotel booking site could work. You can try every page freely. Nothing you do here makes a contract with ALOHA or with a hotel.",
     ],
   },
   {
     id: "account",
-    title: "Your account",
+    title: "Login",
     body: [
-      "You must be at least 18 to create an account or make a booking. Keep your password to yourself. You are responsible for activity under your account, so tell us right away if you think someone else has used it.",
+      "The login form accepts any email and password, and opens the member page of a sample guest. Please do not enter a password that you use elsewhere.",
     ],
   },
   {
     id: "bookings",
-    title: "Bookings",
+    title: "Reservations",
     body: [
-      "When you book, your contract for the stay is with the property. We pass your details to the property and send you a confirmation email.",
-      "The property's own rules, such as check-in times and house rules, apply during your stay.",
+      "The reservation form and the confirmation page show what a booking would look like. No room is held and no hotel is contacted.",
     ],
   },
   {
     id: "prices",
     title: "Prices and payment",
     body: [
-      "Room rates are per night and shown in TWD. At checkout we add:",
+      "Room rates are sample prices per night, shown in TWD. At checkout we add:",
       [
         "VAT at 7% of the room total",
         "a property service charge of 10% of the room total",
       ],
-      "You pay the property when you arrive. ALOHA does not charge your card.",
+      "No payment is taken at any step.",
     ],
   },
   {
     id: "cancellations",
-    title: "Cancellations and no-shows",
+    title: "Cancellations",
     body: [
-      "Each room shows its cancellation terms before you book. If a room offers free cancellation, you can cancel without a fee before the deadline in your confirmation.",
-      "If you do not arrive and have not cancelled, the property may charge a no-show fee under its own policy.",
+      "Tags such as Free cancellation and No prepayment show how a hotel would list its terms. As no reservation is real, there is nothing to cancel and no fee to pay.",
     ],
   },
   {
     id: "content",
     title: "Content on the site",
     body: [
-      "Properties supply their descriptions and photos, and ratings come from guest reviews. We cannot promise that every detail is current, so contact the property if something matters to your stay.",
-      "You may not copy photos or text from ALOHA for commercial use without permission.",
-    ],
-  },
-  {
-    id: "liability",
-    title: "Liability",
-    body: [
-      "If a property cannot provide the stay you booked, we will help you find another room, but the property is responsible for the failure. Nothing in these terms limits rights you have under consumer law.",
+      "The hotels, addresses, ratings and review counts are sample data. Travel details in the inspiration stories can change, so check them before a real trip.",
     ],
   },
   {
     id: "changes",
     title: "Changes to these terms",
     body: [
-      "We may update these terms. The date at the top of this page shows the current version. A booking made before a change keeps the terms that applied when you booked.",
+      "These terms may change together with the site. The date at the top of this page shows the current version.",
     ],
-  },
-  {
-    id: "contact",
-    title: "Contact",
-    body: ["Questions about these terms can go to " + supportEmail + "."],
   },
 ];
 
 export const privacySections: LegalSection[] = [
   {
     id: "collect",
-    title: "What we collect",
+    title: "What we ask for",
     body: [
-      "We only collect what you type into the site:",
+      "The site only handles what you type or choose:",
       [
         "your name, email and phone number when you reserve a room",
         "your email and password when you log in",
@@ -182,25 +164,18 @@ export const privacySections: LegalSection[] = [
     ],
   },
   {
-    id: "this-site",
-    title: "How this demo handles your data",
+    id: "storage",
+    title: "Where it is kept",
     body: [
-      "Nothing you type on this site is sent to a server. Your reservation details are kept in your browser's session storage so the confirmation page can show them, and the browser deletes them when you close the tab.",
-      "The login and subscribe forms do not save what you enter. Your search is written into the page address, which lets you reload or share a results page.",
-    ],
-  },
-  {
-    id: "use",
-    title: "How we use information",
-    body: [
-      "We use your details to make and manage bookings, send confirmation emails and, if you subscribed, send offers. We do not sell personal information.",
+      "Your name, email, phone number and password never leave your browser. Your reservation details are kept in its session storage so the confirmation page can show them, and the browser deletes them when you close the tab.",
+      "The login and subscribe forms do not save what you enter. Your search and the rooms you choose are written into the page address, which lets you reload or share a page.",
     ],
   },
   {
     id: "sharing",
-    title: "Who we share it with",
+    title: "Who can see it",
     body: [
-      "When you book, the property receives your name, email and phone number so it can prepare for your stay. We do not share your details with advertisers.",
+      "No hotel, advertiser or other company receives your details. The site is hosted on Cloudflare, which handles the page address and technical data such as your IP address to deliver the pages.",
     ],
   },
   {
@@ -212,9 +187,7 @@ export const privacySections: LegalSection[] = [
     id: "choices",
     title: "Your choices",
     body: [
-      "You can ask to see, correct or delete your information by writing to " +
-        supportEmail +
-        ". To stop offer emails, use the unsubscribe link in any of them.",
+      "Close the tab to remove your reservation details. You can also clear the site data in your browser settings at any time.",
     ],
   },
   {

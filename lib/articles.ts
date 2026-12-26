@@ -59,7 +59,7 @@ const bodies: Record<string, ArticleBody> = {
       {
         title: "Chatuchak Weekend Market",
         paragraphs: [
-          "Chatuchak has more than 15,000 stalls selling clothes, plants, antiques and street food, and it opens on Saturdays and Sundays. Go early, before the midday heat. WOW Life Hotel and Celebrity Palace are both in Chatuchack.",
+          "Chatuchak has more than 15,000 stalls selling clothes, plants, antiques and street food, and it opens on Saturdays and Sundays. Go early, before the midday heat. WOW Life Hotel and Celebrity Palace are both in this district.",
         ],
       },
       {

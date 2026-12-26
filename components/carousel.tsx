@@ -9,6 +9,7 @@ import {
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { Icon } from "./icon";
 
@@ -35,7 +36,16 @@ export function useSlides(count: number) {
   return { ...slide, advance, goTo, motionClass };
 }
 
-/** Horizontal swipes by touch, pen or mouse drag. The click that ends a drag is dropped */
+/** Drops the click that ends a drag, so that it opens nothing */
+function dropDragClick(dragged: RefObject<boolean>, event: MouseEvent) {
+  // A click by keyboard has no detail and never ends a drag
+  if (!dragged.current || event.detail === 0) return;
+  dragged.current = false;
+  event.preventDefault();
+  event.stopPropagation();
+}
+
+/** Horizontal swipes by touch, pen or mouse drag */
 export function useSwipe(advance: (direction: Direction) => void) {
   const press = useRef<AbortController>(null);
   const swiped = useRef(false);
@@ -68,11 +78,7 @@ export function useSwipe(advance: (direction: Direction) => void) {
       event.preventDefault();
     },
     onClickCapture(event: MouseEvent) {
-      // A click by keyboard has no detail and never ends a drag
-      if (!swiped.current || event.detail === 0) return;
-      swiped.current = false;
-      event.preventDefault();
-      event.stopPropagation();
+      dropDragClick(swiped, event);
     },
   };
 }
@@ -101,6 +107,7 @@ export function CardCarousel({
   const strip = useRef<HTMLDivElement>(null);
   // `moved` is kept here too, since a flick can end before the state updates
   const drag = useRef<{ x: number; left: number; moved: boolean }>(null);
+  const dragged = useRef(false);
   const [dragging, setDragging] = useState(false);
   const [edges, setEdges] = useState({ start: true, end: true });
   const reduced = useReducedMotion();
@@ -138,18 +145,14 @@ export function CardCarousel({
     if (strip.current) scrollToCard(strip.current, direction);
   }
 
-  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+  function followPointer(event: PointerEvent<HTMLDivElement>) {
     const track = event.currentTarget;
     if (!drag.current) return;
-    if (event.buttons === 0) {
-      // The button was released out of reach
-      endDrag(event);
-      return;
-    }
     const distance = event.clientX - drag.current.x;
     if (!drag.current.moved) {
       if (Math.abs(distance) < 6) return;
       drag.current.moved = true;
+      dragged.current = true;
       track.setPointerCapture(event.pointerId);
       setDragging(true);
     }
@@ -175,6 +178,7 @@ export function CardCarousel({
         aria-label={label}
         onScroll={checkEdges}
         onPointerDown={(event) => {
+          dragged.current = false;
           if (event.pointerType === "mouse" && event.button === 0)
             drag.current = {
               x: event.clientX,
@@ -182,11 +186,20 @@ export function CardCarousel({
               moved: false,
             };
         }}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
+        onPointerMove={(event) => {
+          // Without a button it was released out of reach
+          if (event.buttons === 0) endDrag(event);
+          else followPointer(event);
+        }}
+        onPointerUp={(event) => {
+          // A quick flick can end before any move arrives
+          followPointer(event);
+          endDrag(event);
+        }}
         onPointerCancel={endDrag}
         onPointerLeave={endDrag}
         onDragStart={(event) => event.preventDefault()}
+        onClickCapture={(event) => dropDragClick(dragged, event)}
         onKeyDown={(event) => {
           if (event.target !== event.currentTarget || !overflowing) return;
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
