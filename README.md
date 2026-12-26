@@ -2,7 +2,7 @@
 
 六角學院切版直播班第八週作業。依 Adobe XD 設計稿製作的旅館訂房網站，支援桌機、平板與手機，可以從搜尋目的地、挑選房型一路走到示範訂房。
 
-[線上展示](https://hex-f2e-live-week8-aloha.piafyoyo06.workers.dev) · [Adobe XD 設計稿](https://xd.adobe.com/view/0cf6ec93-07a3-492f-58f2-9767ba1cfdfb-7ac7/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week8-booking)
+[線上展示](https://hex-f2e-live-week8-aloha.piafyoyo06.workers.dev) · [Adobe XD 設計稿](https://xd.adobe.com/view/0cf6ec93-07a3-492f-58f2-9767ba1cfdfb-7ac7/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week8-booking) · [UI Kit](https://hex-f2e-live-week8-aloha.piafyoyo06.workers.dev/ui-kit)
 
 ## 功能特色
 
@@ -42,6 +42,7 @@
 | `/terms-of-use`              | 使用條款（設計稿外補做）                                                               |
 | `/privacy-policy`            | 隱私權政策（設計稿外補做）                                                             |
 | `/info/[slug]`               | 註冊、語言、幣別、編輯資料、新增付款方式和第二筆訂房（設計稿外補做）                   |
+| `/ui-kit`                    | 色票、字型、圖示與共用元件（設計稿外補做）                                             |
 | 其他網址                     | 404 頁面（設計稿外補做）                                                               |
 
 登入表單接受任何信箱與密碼，送出後會進入範例會員 David Lin 的會員中心。
